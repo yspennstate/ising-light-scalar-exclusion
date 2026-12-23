@@ -13,6 +13,8 @@ statements are Theorem 1.2 and Corollaries 1.3 and 1.4.
 That a scalar of dimension below 3/2 exists, and below 6/5 if delta <= 0.505, under weaker hypotheses, was proved in
 an earlier paper of the author, [doi:10.5281/zenodo.25496546](https://doi.org/10.5281/zenodo.25496546).
 
+DOI: [10.5281/zenodo.25572019](https://doi.org/10.5281/zenodo.25572019)
+
 ## Contents
 
 - `light_scalar_exclusion.pdf`, `light_scalar_exclusion.tex` and the figure files `fig_*.pdf`: the paper
