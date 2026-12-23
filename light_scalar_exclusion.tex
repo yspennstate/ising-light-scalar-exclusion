@@ -1,0 +1,927 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{longtable,array,booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\hypersetup{pdftitle={Computer-assisted exclusion of a light scalar in a three-dimensional crossing problem},
+  pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}\ }
+\newcommand{\zb}{\bar z}
+\newcommand{\repourl}{\url{https://github.com/yspennstate/ising-light-scalar-exclusion}}
+\title{Computer-assisted exclusion of a light scalar in a three-dimensional crossing problem}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider one crossing-symmetric four-point function of identical scalars of dimension \(\delta\) in three dimensions,
+expanded in conformal blocks with a single identity contribution, non-negative coefficients, even spins \(\ell\) with \(\Delta\ge\ell+1\) for
+\(\ell\ge2\), and at most one scalar of dimension \(x\) below \(3\), where \(x\ge2\delta\). For \(1/2<\delta\le0.5295\) such a scalar exists, with dimension below \(3/2\), and below \(6/5\) if \(\delta\le0.505\), by earlier work of the author; we
+prove that \(x\notin[x_c(\delta),1.23]\), where \(x_c\) is a step function rising from
+\(1.0262\) to \(1.0975\). Under an additional upper bound on the four-point function at the symmetric point, \(x\notin[2\delta,1.23]\).
+For \(\delta\le0.510125\) we also exclude \([1.23,3/2)\), which leaves \(x<x_c(\delta)\), and with the additional bound \(\delta>0.510125\)
+follows. No gap in the spin-two channel is assumed. The proof uses \(182\) linear functionals with rational coefficients, whose
+sign conditions are reduced to finitely many inequalities and verified in ball arithmetic. The reduction rests on an averaging
+lemma: a functional applied to a conformal block and divided by the value of the block is a weighted mean of one polynomial
+in two variables, which settles all large dimensions and spins at once. Together with a certified theorem in a preprint of Reehorst, which does assume a gap
+in the spin-two channel, the absence of a scalar with \(x\in[1.23,3)\) gives \(\delta>0.510125\), in place of \(\delta>0.5055\), for every theory that satisfies the hypotheses of that theorem and whose odd scalar has a four-point function with the block expansion above.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}\label{sec:problem}
+The conformal bootstrap derives constraints on the dimensions of operators in a conformal field theory from the crossing
+symmetry of four-point functions. The simplest case in three dimensions is one four-point function of four identical scalars. We prove that for this case a part of the
+plane of the two lowest dimensions contains no solution. The setting is the one in which the three-dimensional Ising model is studied numerically~\cite{EPPRSV}.
+
+Write \leavevmode\phantomsection\label{nt:delta}{\(\delta\)} for the dimension of the external scalar and \leavevmode\phantomsection\label{nt:z}{\(z,\zb\)} for the two cross-ratio
+variables. The \leavevmode\phantomsection\label{nt:block}{conformal block} \leavevmode\phantomsection\label{nt:g}{\(g_{\Delta,\ell}(z,\zb)\)} of an exchanged operator of dimension
+\leavevmode\phantomsection\label{nt:Dl}{\(\Delta\) and spin \(\ell\)} is defined in \cref{sec:blocks}; its normalization is
+\(g_{\Delta,\ell}(z,z)\sim z^{\Delta}\) as \(z\to0\).
+
+\begin{definition}\label{def:H}
+Let \(\delta>1/2\). A function \leavevmode\phantomsection\label{nt:G}{\(G\)} is \leavevmode\phantomsection\label{nt:adm}{\emph{admissible}} for \(\delta\) if the following hold.
+\begin{itemize}
+\item[(H1)] There are a countable set \leavevmode\phantomsection\label{nt:S}{\(S\)} of pairs \((\Delta,\ell)\) and numbers \leavevmode\phantomsection\label{nt:c}{\(c_{\Delta,\ell}>0\)} with
+\begin{equation}\label{eq:G}
+G(z,\zb)=1+\sum_{(\Delta,\ell)\in S}c_{\Delta,\ell}\,g_{\Delta,\ell}(z,\zb),
+\end{equation}
+and the series converges for \(0<z=\zb<1\).
+\item[(H2)] Crossing: \(\bigl((1-z)(1-\zb)\bigr)^{\delta}G(z,\zb)=(z\zb)^{\delta}G(1-z,1-\zb)\) for \((z,\zb)\) near \((1/2,1/2)\).
+\item[(H3)] Every \(\ell\) that occurs in \(S\) is even, and \(\Delta\ge\ell+1\) when \(\ell\ge2\).
+\item[(H4)] At most one pair \((x,0)\) in \(S\) has \(x<3\), and if there is one then \(x\ge2\delta\).
+\end{itemize}
+The number \leavevmode\phantomsection\label{nt:x}{\(x\)} in (H4) is the dimension of the \leavevmode\phantomsection\label{nt:light}{\emph{light scalar}}.
+\end{definition}
+
+The term \(1\) in \eqref{eq:G} is the identity, which appears once. No scalar of dimension zero can occur in \(S\), by (H4).
+Conditions (H1), (H3) and (H4) give the convergence of \eqref{eq:G} for \((z,\zb)\) in a complex neighbourhood of \((1/2,1/2)\), by \cref{lem:diff}; (H2) is a condition on the sum there.
+In a unitary theory (H1) and (H3) express positivity, the unitarity bounds and the convergence of the operator product
+expansion~\cite{PREE}. We write \leavevmode\phantomsection\label{nt:Ghalf}{\(G(1/2)\)} for \(G(1/2,1/2)\).
+
+One part of the result needs an upper bound on this number. Let \leavevmode\phantomsection\label{nt:k}{\(k=(3+\sqrt3)/9\)}, let \leavevmode\phantomsection\label{nt:Gam}{\(\Gamma\)} be the Gamma
+function, and for \leavevmode\phantomsection\label{nt:sM}{\(s<3/2\)} let \leavevmode\phantomsection\label{nt:M}{\(M(s)\)} be
+\begin{equation}\label{eq:M}
+M(s)=4^{-s}\,\frac{\Gamma(3)\,\Gamma(3/2-s)}{\Gamma(3/2)\,\Gamma(3-s)} .
+\end{equation}
+For \(1<p<3/2\) define \leavevmode\phantomsection\label{nt:gap}{\(\operatorname{gap}(p)\)} by
+\begin{equation}\label{eq:gap}
+\operatorname{gap}(p)=\frac{2^{p}\exp(-2p)}{6\,k\,M(p)\,M(p/2)^{4}} .
+\end{equation} The \leavevmode\phantomsection\label{nt:addb}{\emph{additional bound}} is the hypothesis
+\begin{equation}\label{eq:cap}
+G(1/2)\le 2+2^{-2\delta}-\operatorname{gap}(2\delta).
+\end{equation}
+The number \(2+2^{-2\delta}\) is the value of \(G(1/2)\) for the generalized free field of dimension \(\delta\), whose
+light scalar has \(x=2\delta\).
+
+\subsection{The result}\label{sec:result}
+\begin{theorem}\label{thm:main}
+Let \(1/2<\delta\le0.5295\) and let \(G\) be admissible for \(\delta\).
+\begin{itemize}
+\item[(a)] There is a light scalar, and its dimension \(x\) is not in \([x_c(\delta),1.23]\). Here \leavevmode\phantomsection\label{nt:xc}{\(x_c\)} is the
+non-decreasing step function given in \cref{tab:cells}; it takes values from \(1.0262\) to \(1.0975\).
+\item[(b)] If moreover the additional bound \eqref{eq:cap} holds, then \(x\) is not in \([2\delta,1.23]\).
+\item[(c)] If \(\delta\le0.510125\), then \(x\) is not in \([1.23,3)\).
+\end{itemize}
+\end{theorem}
+
+For \(1/2\le\delta\le0.5295\), Theorem~1 of~\cite{Shm3d} shows that every crossing solution in the sense of that paper has a
+scalar of dimension below \(3/2\), and below \(6/5\) if \(\delta\le0.505\). Every admissible \(G\) with \(\delta\) in this range is
+such a solution. The existence of the light scalar in part (a) was therefore known, and so was the exclusion of \([3/2,3)\), and
+for \(\delta\le0.505\) that of \([6/5,3)\). New in \cref{thm:main} are the excluded parts of its intervals below \(3/2\), and below
+\(6/5\) when \(\delta\le0.505\).
+
+\begin{corollary}\label{cor:low}
+If \(1/2<\delta\le0.5295\), \(G\) is admissible for \(\delta\) and \eqref{eq:cap} holds, then \(\delta>0.510125\) and \(1.23<x<3/2\).
+\end{corollary}
+
+\begin{proof}
+There is a light scalar by part (a), with \(x\ge2\delta\) by (H4) and \(x<3/2\) by~\cite[Theorem~1]{Shm3d}. Part (b) gives \(x>1.23\). If \(\delta\le0.510125\) this contradicts part (c).
+\end{proof}
+
+Parts (a) and (c) use crossing and positivity only. \Cref{fig:region} shows the excluded region. The generalized free field
+is admissible for every \(\delta\) in the range: its operators have dimension \(2\delta+2n+\ell\) with \(n\ge0\) and \(\ell\)
+even, so the second scalar has dimension \(2\delta+2>3\). It has \(x=2\delta\), and it violates \eqref{eq:cap}. Hence no
+argument from (H1)--(H4) alone can remove the point \(x=2\delta\), and some hypothesis such as \eqref{eq:cap} is needed in part (b).
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_region.pdf}
+\caption{The region excluded by \cref{thm:main}. Left: the light grey part is excluded by crossing, part (a); the dark grey part,
+between the line \(x=2\delta\) and the step function \(x_c\), is excluded under the additional bound, part (b). The vertical
+lines are the ends of the \(71\) cells. Right: the same region with the hatched part (c). The star is the numerical position of
+the Ising model~\cite{CDEHKLMPS}, and the dashed lines bound the rectangle left open by Reehorst's theorem~\cite{Ree26} under
+different hypotheses; by \cref{cor:ree} the part of that rectangle with \(\delta\le0.510125\) is excluded under the hypotheses of that corollary. The white area above \(1.23\) and to the right of the hatched part is not excluded by \cref{thm:main}; its part with \(x\ge3/2\) is excluded by~\cite[Theorem~1]{Shm3d}.}
+\label{fig:region}
+\end{figure}
+
+\subsection{Comparison with earlier work}\label{sec:compare}
+\step{Numerical exclusions.} These are much stronger than \cref{thm:main}. El-Showk, Paulos, Poland, Rychkov,
+Simmons-Duffin and Vichi~\cite{EPPRSV} studied the same single correlator. With the second scalar at dimension at least \(3\)
+their Figure~5(a) shows, for \(\delta\) below about \(0.517\), only a thin allowed sliver along the bottom of the plot, which
+contains the generalized free line, and above it a second piece that begins near \(\delta=0.517\), \(x=1.39\), contains the Ising
+point, and joins the sliver only near \(\delta=0.55\). To the accuracy with which the plot can be read, crossing alone thus excludes
+the regions of parts (a) and (c) numerically, the latter as far as the plotted range \(x\le1.9\), and much more. At the Ising value of \(\delta\) the single-correlator upper bound on the leading scalar was later sharpened by Ghosh and Zheng~\cite{GZ}, with product analytic functionals. Kos, Poland and Simmons-Duffin~\cite{KPS} added the four-point functions that involve the light scalar as an
+external operator and assumed that there are only two \leavevmode\phantomsection\label{nt:rel}{relevant} scalars, that is, scalars other than the identity of dimension below \(3\); the allowed set near the Ising point became a small
+closed region. The present numerical values are
+\(\delta=0.5181489(10)\), \(x=1.412625(10)\) in~\cite{KPSV} and \(\delta=0.518148806(24)\), \(x=1.41262528(29)\)
+in~\cite{CDEHKLMPS}, where the stress tensor is an external operator as well. By contrast \cref{thm:main} and~\cite[Theorem~1]{Shm3d} together leave open the
+strip \(1.23<x<3/2\) for \(0.510125<\delta\le0.5295\).
+
+\step{Rigorous results.} As Reehorst explains in the introduction of~\cite{Ree26}, the usual numerical bounds are computed at
+sampled points, for finitely many spins, with truncated blocks and in floating-point arithmetic. The word ``rigorous'' in his earlier
+paper~\cite{Ree22} separates bounds from estimates by the extremal functional method; it does not refer to certified
+arithmetic. Functionals found numerically and then certified in exact arithmetic were used earlier, for automorphic spectra, by Kravchuk, Maz\'a\v{c} and
+Pal~\cite{KMP}. For the correlator studied here, exact linear functionals were used in~\cite[Theorem~1]{Shm3d} to prove that a
+scalar of dimension below \(3/2\) occurs for \(1/2\le\delta\le0.5295\), and one of dimension below \(6/5\) for
+\(\delta\le0.505\), with no assumption on the number of light scalars. The theorem of Reehorst~\cite[Theorem~2]{Ree26} is certified. It assumes a unitary theory with a \leavevmode\phantomsection\label{nt:Z2}{\(\mathbf Z_2\)} symmetry, a
+single relevant odd scalar, at most one relevant even scalar, a stress tensor, and no further even spin-two operator below
+dimension \(11/2\). For \(0.505\le\delta\le0.5405\) it proves that the relevant even scalar exists and that
+\((\delta,x)\) lies in \((0.5055,0.540)\times(1.23,1.55)\). For
+\(0.510125<\delta\le0.5295\) that conclusion is stronger than \cref{thm:main}: it excludes everything up to \(1.23\) without a bound on
+\(G(1/2)\), and it bounds \(x\) from above. For \(0.5055<\delta\le0.510125\) the two leave different sets, \(1.23<x<1.55\) in his theorem and
+\(2\delta\le x<x_c(\delta)\) in ours. The hypotheses differ as well. \Cref{thm:main} assumes nothing about spin two beyond \(\Delta\ge3\), and it covers
+\(1/2<\delta<0.505\), but it assumes \(x\ge2\delta\).
+
+The two results can be combined, and the combination uses no bound on \(G(1/2)\).
+
+\begin{corollary}\label{cor:ree}
+Let a unitary conformal field theory in three dimensions satisfy the hypotheses of~\cite[Theorem~2]{Ree26}: it satisfies assumptions (a), (c) and (d)
+of~\cite[Section~2]{Ree26}, that is, it contains a single relevant \(\mathbf Z_2\)-odd scalar, of dimension \(\delta\), there is a conserved stress tensor, a
+\(\mathbf Z_2\)-even spin-two operator of dimension \(3\), and the next \(\mathbf Z_2\)-even spin-two operator has dimension at least \(11/2\); it has at most one
+relevant \(\mathbf Z_2\)-even scalar; and \(0.505\le\delta\le0.5405\). Suppose that the four-point function \(G\) of the odd scalar satisfies (H1), (H2) and (H3),
+with \(S\) a set of dimensions and spins of \(\mathbf Z_2\)-even operators of the theory other than the identity. Then the theory has a relevant \(\mathbf Z_2\)-even scalar, and
+\(\delta\) and the dimension \(x\) of that scalar satisfy
+\[
+0.510125<\delta<0.540,\qquad 1.23<x<1.55 .
+\]
+\end{corollary}
+
+\begin{proof}
+By parts (i) and (ii) of~\cite[Theorem~2]{Ree26} the theory has a relevant \(\mathbf Z_2\)-even scalar, and \((\delta,x)\in(0.5055,0.540)\times(1.23,1.55)\).
+A scalar of dimension below \(3\) in \(S\) is a relevant \(\mathbf Z_2\)-even scalar of the theory. So \(S\) contains at most one, and its dimension is
+\(x>1.23>2\delta\). Hence (H4) holds. By \cref{lem:diff}, which does not use (H2), the series \eqref{eq:G} converges near the symmetric point, so (H2) is a condition on its sum, and \(G\) is admissible for \(\delta\).
+Suppose that \(\delta\le0.510125\). Then \(1/2<\delta\le0.5295\), and by part (a) of \cref{thm:main} the set \(S\) contains a light scalar. Its dimension is \(x\in(1.23,1.55)\),
+which contradicts part (c).
+\end{proof}
+
+In a unitary theory the supposition on \(G\) is the usual expansion of the four-point function of the odd scalar in conformal blocks~\cite{PREE}; the crossing
+equation (2.1) of~\cite{Ree26} is written for it. For the theories that satisfy the hypotheses of~\cite[Theorem~2]{Ree26} and the supposition on \(G\), \cref{cor:ree} raises the lower bound \(0.5055\) of that theorem to \(0.510125\). It is
+conditional on that theorem. \Cref{cor:low} reaches the same lower bound from \eqref{eq:cap}, without a hypothesis on a stress tensor or on a
+spin-two gap.
+
+\subsection{The additional bound and the lattice model}\label{sec:lattice}
+The additional bound is a hypothesis of part (b) and of \cref{cor:low}. For the critical nearest-neighbour Ising model on the cubic lattice
+it would follow from two preprints of T.~C.~Huang on the Hexagon server: a correlation inequality for finite Ising
+graphs~\cite{Hua1} and a construction of a conformally covariant scaling limit~\cite{Hua2}. \Cref{sec:app} gives the derivation of
+\eqref{eq:cap} from the statements of those two papers. Everything that uses them is
+conditional on them.
+
+Even with \eqref{eq:cap}, applying \cref{thm:main} to the scaling limit of the lattice model requires (H1)--(H4) for its
+four-point function, in particular that at most one scalar in \(S\) has dimension below \(3\) and that \(x\ge2\delta\). We do not prove
+any of this. \Cref{thm:main} is a statement about solutions of the crossing equation and proves nothing about the lattice model.
+
+\subsection{Plan}
+\Cref{sec:blocks} recalls the expansion of the blocks and proves that its coefficients are non-negative. \Cref{sec:avg} proves the
+averaging lemma. \Cref{sec:tail} treats large dimension and spin and states the finite criterion. \Cref{sec:cert} describes the
+certificate, the inequalities that are verified, and the cells, and proves \cref{thm:main}. \Cref{sec:indep}
+explains how the verification is independent of the computation that produced the functionals. \Cref{sec:open} lists what is left open.
+
+\section{Block expansion and positivity}\label{sec:blocks}
+Let \leavevmode\phantomsection\label{nt:sphi}{\(s\) and \(\varphi\)} be the modulus and the argument of \(z\), so that \(z=s\,e^{i\varphi}\) and \(\zb=s\,e^{-i\varphi}\) when \(\zb\) is the complex conjugate of \(z\), and let \leavevmode\phantomsection\label{nt:Pj}{\(P_j\)} be the Legendre polynomial of
+degree \(j\). In three dimensions the block is an eigenfunction of the \leavevmode\phantomsection\label{nt:Cas}{Casimir operator}
+\begin{equation}\label{eq:cas}
+\mathcal D=z^2(1-z)\partial^2-z^2\partial+\zb^2(1-\zb)\bar\partial^2-\zb^2\bar\partial
++\frac{z\zb}{z-\zb}\bigl[(1-z)\partial-(1-\zb)\bar\partial\bigr],
+\end{equation}
+where \leavevmode\phantomsection\label{nt:dz}{\(\partial\) and \(\bar\partial\)} are the derivatives in \(z\) and \(\zb\), with eigenvalue
+\(\frac12\bigl(\Delta(\Delta-3)+\ell(\ell+1)\bigr)\). We use the expansion with coefficients \leavevmode\phantomsection\label{nt:A}{\(A_{n,j}\)} at \leavevmode\phantomsection\label{nt:lev}{level \(n\)},
+\begin{equation}\label{eq:block}
+g_{\Delta,\ell}(z,\zb)=\sum_{n\ge0}\ \sum_{j}A_{n,j}\,s^{\Delta+n}P_j(\cos\varphi),\qquad A_{0,\ell}=1,
+\end{equation}
+in which \(j\) runs over the integers with \(j\ge0\), \(|j-\ell|\le n\) and \(j-\ell-n\) even. It is due to
+Dolan and Osborn; see Hogervorst and Rychkov \cite[Section~2.2]{HR}, whose recursion (2.27) is, in three dimensions, the following one.
+
+\begin{lemma}\label{lem:rec}
+With \(E=\Delta+n-1\) and \leavevmode\phantomsection\label{nt:Cnj}{\(C(n,j)=n(2\Delta+n-3)+(j-\ell)(j+\ell+1)\)}, the coefficients satisfy, for \(n\ge1\),
+\begin{equation}\label{eq:rec}
+C(n,j)\,A_{n,j}=\frac{j\,(E+j-1)^2}{2j-1}\,A_{n-1,j-1}+\frac{(j+1)(E-j-2)^2}{2j+3}\,A_{n-1,j+1}.
+\end{equation}
+If \(\ell\ge1\) and \(\Delta\ge\ell+1\), or \(\ell=0\) and \(\Delta>1/2\), then \(A_{n,j}\ge0\) for all \(n\) and \(j\). For
+\(\Delta=\ell+1\) the coefficient \(A_{1,\ell-1}\) is defined as the limit from above, which is zero.
+\end{lemma}
+
+\begin{proof}
+Apply \(\mathcal D\) to the function \leavevmode\phantomsection\label{nt:ftm}{\(f=s^{E}P_j(\cos\varphi)\)}. With \(z\partial=\frac12(s\partial_s-i\partial_\varphi)\) the part of
+\(\mathcal D\) that preserves the degree in \(s\) gives \(\frac12\bigl[E(E-3)f-\partial_\varphi^2f-\cot\varphi\,\partial_\varphi f\bigr]\), which is
+\(\frac12\bigl(E(E-3)+j(j+1)\bigr)f\) by Legendre's equation. The part that raises the degree by one gives \(-\frac12s^{E+1}\) times, with \leavevmode\phantomsection\label{nt:xivar}{\(\xi=\cos\varphi\)},
+\[
+\xi\,(E^2+j(j+1))P_j(\xi)+(1-2E)(1-\xi^2)P_j'(\xi).
+\]
+By \((2j+1)\xi P_j=(j+1)P_{j+1}+jP_{j-1}\) and \((2j+1)(1-\xi^2)P_j'=j(j+1)(P_{j-1}-P_{j+1})\) this equals
+\[
+\frac{(j+1)(E+j)^2}{2j+1}P_{j+1}+\frac{j(E-j-1)^2}{2j+1}P_{j-1}.
+\]
+Comparing the coefficients of \(s^{\Delta+n}P_j\) in the eigenvalue equation gives \eqref{eq:rec}.
+
+The factors on the right of \eqref{eq:rec} are non-negative, so it is enough that \(C(n,j)>0\), apart from one case. The function
+\(C(n,j)\) increases with \(j\ge0\). Let \(\ell\ge1\). If \(n\le\ell\), the smallest \(j\) is \(\ell-n\), and
+\(C(n,\ell-n)=2n(\Delta-\ell+n-2)\ge2n(n-1)\), which is positive for \(n\ge2\). For \(n=1\) it equals \(2(\Delta-\ell-1)\), and the
+numerator is \(\ell(\Delta-\ell-1)^2/(2\ell+1)\), so
+\begin{equation}\label{eq:A1}
+A_{1,\ell-1}=\frac{\ell\,(\Delta-\ell-1)}{2(2\ell+1)}\ge0 ;
+\end{equation}
+the other value \(j=\ell+1\) has \(C(1,\ell+1)=2(\Delta+\ell)>0\). If \(n>\ell\), then
+\(C(n,j)\ge n(2\Delta+n-3)-\ell(\ell+1)\ge3\ell(\ell+1)-\ell(\ell+1)>0\). For \(\ell=0\) the pair \((n,j)=(1,0)\) is excluded by
+parity, \(C(1,1)=2\Delta>0\), and \(C(n,j)\ge n(2\Delta+n-3)>0\) for \(n\ge2\).
+\end{proof}
+
+\begin{lemma}\label{lem:conv}
+Let \(\Delta\ge1\) and let \((\Delta,\ell)\) be as in \cref{lem:rec}. Then \(\sum_jA_{n,j}\le Kn^4\) for \(n\ge1\), with a constant \leavevmode\phantomsection\label{nt:K}{\(K\)}
+that depends on \(\Delta\) and \(\ell\). In particular \eqref{eq:block} converges for \(z=\zb\in(0,1)\).
+\end{lemma}
+
+\begin{proof}
+The coefficient \(A_{n-1,j}\) enters the rows \(j+1\) and \(j-1\) of level \(n\) with total weight
+\[
+\frac{(j+1)(E+j)^2+j(E-j-1)^2}{2j+1}=E^2+j(j+1),\qquad E=\Delta+n-1 .
+\]
+Put \leavevmode\phantomsection\label{nt:Tw}{\(T=E^2+j(j+1)\)}. The smaller of the two denominators is
+\(C(n,j-1)=T-\bigl(E+2j+2+\Delta(\Delta-3)+\ell(\ell+1)\bigr)\); for \(j=0\) only the larger one occurs. Since \(j\le\ell+n\), the bracket is at most
+\(3n+c'\) with \leavevmode\phantomsection\label{nt:cp}{\(c'\)} depending on \(\Delta\) and \(\ell\), and \(T\ge n^2\). So the sum over \(j\) grows from level \(n-1\) to level \(n\) by a factor at most
+\((1-(3n+c')/n^2)^{-1}\le1+4/n\) for large \(n\). The product of these factors is \(O(n^4)\). On the diagonal \(P_j(1)=1\).
+\end{proof}
+
+\begin{lemma}\label{lem:diff}
+Let \(\delta>1/2\) and let \(G\) satisfy (H1), (H3) and (H4). Then the triple series over \((\Delta,\ell)\in S\), \(n\) and \(j\) obtained from \eqref{eq:G} and \eqref{eq:block} converges
+absolutely and uniformly for \((z,\zb)\) in a complex neighbourhood of \((1/2,1/2)\), and it may be differentiated there term by term.
+\end{lemma}
+
+\begin{proof}
+By (H3) and (H4) every pair in \(S\) has \(\Delta\ge\ell+1\) and \(\Delta>1\): a scalar in \(S\) has dimension at least \(2\delta>1\) or at least \(3\). So \cref{lem:rec,lem:conv} apply to every block in \eqref{eq:G}; in particular \(A_{n,j}\ge0\) and \(\ell\le\Delta\).
+\(P_j(\cos\varphi)\) is a combination of the exponentials \(e^{iu\varphi}\), \leavevmode\phantomsection\label{nt:ufreq}{\(|u|\le j\)}, with non-negative coefficients, because
+\((1-re^{i\varphi})^{-1/2}(1-re^{-i\varphi})^{-1/2}\) is its generating function. Now \(s^{E}e^{iu\varphi}=z^{(E+u)/2}\zb^{(E-u)/2}\), and both exponents are non-negative
+since \(j\le\ell+n\le\Delta+n=E\). Fix \leavevmode\phantomsection\label{nt:r0}{\(r_0\in(1/2,1)\)}. For \(|z-\frac12|,|\zb-\frac12|\le r_0-\frac12\) the principal
+powers are holomorphic and \(|z|,|\zb|\le r_0\), so every term is bounded in absolute value by its value at \(z=\zb=r_0\). There the series has
+non-negative terms and converges by (H1) and \cref{lem:conv}. The claim follows from the theorems of Weierstrass.
+\end{proof}
+
+\section{The averaging lemma}\label{sec:avg}
+Use the variables \leavevmode\phantomsection\label{nt:t}{\(t\)} and \leavevmode\phantomsection\label{nt:b}{\(b\)} given by
+\begin{equation}\label{eq:tb}
+t=z+\zb-1,\qquad b=(z-\zb)^2 .
+\end{equation}
+The symmetric point \(z=\zb=1/2\) is \(t=b=0\), and
+\begin{equation}\label{eq:zz}
+z\zb=\tfrac14\bigl((1+t)^2-b\bigr),\qquad (1-z)(1-\zb)=\tfrac14\bigl((1-t)^2-b\bigr).
+\end{equation}
+The exchange of \((z,\zb)\) with \((1-z,1-\zb)\) sends \(t\) to \(-t\) and fixes \(b\). Let \(G\) be admissible. By \cref{lem:diff} it is analytic near the symmetric point, and it is symmetric in \(z\) and \(\zb\). A function that is analytic near the symmetric point
+and symmetric in \(z,\zb\) is an analytic function of \(t\) and \(b\). By (H2) the function
+\leavevmode\phantomsection\label{nt:F}{\(F(t,b)=\bigl((1-z)(1-\zb)\bigr)^{\delta}G(z,\zb)\)} is even in \(t\), so with \leavevmode\phantomsection\label{nt:coef}{\([t^mb^k]\)} for the coefficient of \(t^mb^k\),
+\begin{equation}\label{eq:odd}
+[t^mb^k]\,F=0\qquad\text{for all odd }m\ge1\text{ and all }k\ge0 .
+\end{equation}
+
+Throughout, \leavevmode\phantomsection\label{nt:EJ}{\(E=\Delta+n\)} is the degree in \(s\) of a term of \eqref{eq:block} and \leavevmode\phantomsection\label{nt:J}{\(J=j(j+1)\)}. For a real number \(a\) and an integer \(i\ge0\),
+\leavevmode\phantomsection\label{nt:binom}{\(\binom ai=a(a-1)\cdots(a-i+1)/i!\)}. Define functions \leavevmode\phantomsection\label{nt:hq}{\(h_q(E,J)\)} by
+\begin{equation}\label{eq:h}
+(1-B)^{E/2}\,P_j\bigl((1-B)^{-1/2}\bigr)=\sum_{q\ge0}h_q(E,J)\,B^q ,
+\end{equation}
+where \leavevmode\phantomsection\label{nt:B}{\(B\)} is a formal variable.
+
+\begin{lemma}\label{lem:poly}
+For \(m,k\ge0\) let \leavevmode\phantomsection\label{nt:pmk}{\(p_{m,k}(\delta;E,J)\)} be defined by \eqref{eq:p}. Then
+\begin{equation}\label{eq:term}
+[t^mb^k]\ \bigl((1-z)(1-\zb)\bigr)^{\delta}s^{E}P_j(\cos\varphi)=4^{-\delta}\,2^{-E}\,p_{m,k}(\delta;E,J),
+\end{equation}
+\begin{equation}\label{eq:p}
+p_{m,k}(\delta;E,J)=\sum_{r+q=k}(-1)^r\binom{\delta}{r}h_q(E,J)\sum_{i=0}^{m}(-1)^i\binom{2\delta-2r}{i}\binom{E-2q}{m-i}.
+\end{equation}
+Each \(p_{m,k}\) is a polynomial in \(\delta\), \(E\) and \(J\), of weighted degree at most \(m+2k\) in \((E,J)\) when \(E\) has weight \(1\) and \(J\) has weight \(2\).
+\end{lemma}
+
+\begin{proof}
+Set \(B=b/(1+t)^2\). By \eqref{eq:zz}, \(s^2=\frac14(1+t)^2(1-B)\), and \(\cos\varphi=(1+t)/(2s)=(1-B)^{-1/2}\). Hence
+\[
+s^{E}P_j(\cos\varphi)=2^{-E}(1+t)^{E}\sum_{q}h_q(E,J)\,b^q(1+t)^{-2q}.
+\]
+The other factor is \(4^{-\delta}\bigl((1-t)^2-b\bigr)^{\delta}=4^{-\delta}\sum_r(-1)^r\binom{\delta}{r}b^r(1-t)^{2\delta-2r}\). Multiply and take the
+coefficient of \(b^k\), and then that of \(t^m\) in \((1-t)^{2\delta-2r}(1+t)^{E-2q}\). This is \eqref{eq:p}.
+
+For the degree, use
+\[
+P_j(1+\eta)=\sum_{i\ge0}\frac{\eta^i}{2^i(i!)^2}\prod_{u=0}^{i-1}\bigl(J-u(u+1)\bigr).
+\]
+With \leavevmode\phantomsection\label{nt:eta}{\(\eta=(1-B)^{-1/2}-1\)}, a power series in \(B\) without constant term, the coefficient of \(B^q\) in \(P_j((1-B)^{-1/2})\) is a polynomial in \(J\) of degree at
+most \(q\). The coefficient of \(B^i\) in \((1-B)^{E/2}\) is a polynomial in \(E\) of degree \(i\). So \(h_q\) is a polynomial of weighted degree at most \(2q\), and
+\(p_{m,k}\) has weighted degree at most \(2q+m\le m+2k\).
+\end{proof}
+
+Fix an odd integer \leavevmode\phantomsection\label{nt:N}{\(N\)}, the \leavevmode\phantomsection\label{nt:order}{\emph{order}}, and real numbers \leavevmode\phantomsection\label{nt:y}{\(y_{m,k}\)} for the pairs with \(m\ge1\) odd, \(k\ge0\) and \(m+2k\le N\). These data define the polynomial \leavevmode\phantomsection\label{nt:P}{\(P(\delta;E,J)\)}, equal to
+\begin{equation}\label{eq:P}
+P(\delta;E,J)=\sum_{m,k}y_{m,k}\,p_{m,k}(\delta;E,J).
+\end{equation}
+
+\begin{proposition}[averaging lemma]\label{prop:avg}
+Let \(\Delta\ge1\) and let \((\Delta,\ell)\) be as in \cref{lem:rec}. Then
+\begin{equation}\label{eq:avg}
+\sum_{m,k}y_{m,k}\,[t^mb^k]\,\bigl((1-z)(1-\zb)\bigr)^{\delta}g_{\Delta,\ell}(z,\zb)=4^{-\delta}\,g_{\Delta,\ell}(\tfrac12,\tfrac12)\,\langle P\rangle_{\Delta,\ell},
+\end{equation}
+where \leavevmode\phantomsection\label{nt:mean}{\(\langle P\rangle_{\Delta,\ell}\)}, defined by
+\begin{equation}\label{eq:mean}
+\langle P\rangle_{\Delta,\ell}=\frac{\sum_{n,j}2^{-n}A_{n,j}\,P\bigl(\delta;\Delta+n,j(j+1)\bigr)}{\sum_{n,j}2^{-n}A_{n,j}}
+\end{equation}
+is a mean of the values of \(P\) with non-negative weights. If \(G\) is admissible for \(\delta\), then
+\begin{equation}\label{eq:sum}
+P(\delta;0,0)+\sum_{(\Delta,\ell)\in S}c_{\Delta,\ell}\,g_{\Delta,\ell}(\tfrac12,\tfrac12)\,\langle P\rangle_{\Delta,\ell}=0 .
+\end{equation}
+Moreover \(0\le J\le E^2\) at every point \((E,J)=(\Delta+n,j(j+1))\) that occurs in \eqref{eq:mean}, provided \(\Delta\ge\ell+1\).
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:poly} the term \(A_{n,j}s^{\Delta+n}P_j(\cos\varphi)\) contributes
+\(4^{-\delta}2^{-\Delta}\,2^{-n}A_{n,j}P(\delta;\Delta+n,j(j+1))\) to the left side of \eqref{eq:avg}. The sum over \(n\) and \(j\) may be taken outside the coefficient functionals because, by
+\cref{lem:conv} and the majorant in the proof of \cref{lem:diff}, the series converges uniformly near the symmetric point. The value of the block at \(z=\zb=1/2\) is
+\(2^{-\Delta}\sum_{n,j}2^{-n}A_{n,j}\), which gives \eqref{eq:avg}. The weights are non-negative by \cref{lem:rec}.
+
+Take the combination of \eqref{eq:odd} with coefficients \(y_{m,k}\) and expand \(G\) by \eqref{eq:G}, which \cref{lem:diff} allows. The identity is the term with \(E=J=0\) and contributes
+\(4^{-\delta}P(\delta;0,0)\), again by \cref{lem:poly}. Multiplying by \(4^{\delta}\) gives \eqref{eq:sum}. Finally \(j\le\ell+n\le E-1\), so \(J\le E(E-1)\le E^2\).
+\end{proof}
+
+By (H4) every scalar in \(S\) has dimension at least \(2\delta>1\). Hence \(\Delta\ge\ell+1\) for every pair in \(S\), and \cref{prop:avg} applies to all of them.
+
+The point of \cref{prop:avg} is that \(P\) does not depend on \(\Delta\) or \(\ell\). One polynomial in two variables controls all the blocks. \Cref{fig:action} shows the action of one of the functionals used below.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_action.pdf}
+\caption{The functional of part (a) for the cell \(0.518125\le\delta\le0.518625\), which contains the numerical Ising value of \(\delta\), evaluated at the midpoint of the cell. Left: the mean
+\(\langle P\rangle_{x,0}\) on the light scalar. It is negative on the shaded interval \([1.0655,1.23]\) and becomes positive below it, as it must since the generalized free field has
+\(x=2\delta\). Right: \(-\langle P\rangle_{\Delta,\ell}\) for the scalars from \(3\) and for spins \(2\), \(4\) and \(6\) from the unitarity bound \(\ell+1\), on a logarithmic scale. The curves are drawn from point values; the proof does
+not use them.}
+\label{fig:action}
+\end{figure}
+
+\section{Large dimension and spin, and the finite criterion}\label{sec:tail}
+Let \leavevmode\phantomsection\label{nt:kappa}{\(\kappa\ge0\)} and \leavevmode\phantomsection\label{nt:X0}{\(X_0>0\)} be numbers and \leavevmode\phantomsection\label{nt:cell}{\([a,b]\)} an interval of values of \(\delta\), called a \emph{cell}. The next lemma is the \leavevmode\phantomsection\label{nt:tail}{tail argument}.
+
+\begin{lemma}\label{lem:tail}
+Let \(\delta\in[a,b]\) and suppose that
+\begin{equation}\label{eq:tail}
+P(\delta;E,J)\le\kappa\,4^{a}\qquad\text{for all }E\ge X_0,\ 0\le J\le E^2 .
+\end{equation}
+Then \(\langle P\rangle_{\Delta,\ell}\le\kappa4^{\delta}\) for every \(\Delta\ge\max(\ell+1,X_0)\), and in particular for every \(\ell\ge X_0-1\) and \(\Delta\ge\ell+1\). If
+\(\ell+1\le\Delta<X_0\) and \leavevmode\phantomsection\label{nt:n1}{\(n_1\)} is an integer with \(\Delta+n_1+1\ge X_0\), then \(\langle P\rangle_{\Delta,\ell}\le\kappa4^{\delta}\) follows from
+\begin{equation}\label{eq:finite}
+\sum_{n=0}^{n_1}\sum_{j}2^{-n}A_{n,j}\,\Bigl(P\bigl(\delta;\Delta+n,j(j+1)\bigr)-\kappa4^{a}\Bigr)\le0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(\Delta\ge X_0\), all points in \eqref{eq:mean} have \(E\ge X_0\) and \(0\le J\le E^2\). So the mean is at most \(\kappa4^{a}\le\kappa4^{\delta}\). In the second case the terms with \(n>n_1\) have
+\(E\ge X_0\), and \(P-\kappa4^{a}\le0\) there. Adding them to the left side of \eqref{eq:finite} does not increase it, so the full sum is non-positive.
+\end{proof}
+
+No asymptotic expansion of the blocks and no estimate of a remainder is needed: the discarded terms have a sign. \Cref{fig:tail} shows the sign of \(P\) for the functional of \cref{fig:action}.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_tail.pdf}
+\caption{The sign of \(P(\delta;E,J)\) for the functional of \cref{fig:action}. In the grey part \(P>0\); in the white part \(P<0\), and this includes everything to the right of
+\(E=X_0=40\). The dots are the points \((E,J/E^2)\) with \(E=3+n\) at which the block of the stress tensor, \(\Delta=3\) and \(\ell=2\), samples \(P\). At the unitarity bound only the terms with \(j=\ell+n\) are present, so the dots lie on the curve \(J/E^2=1-1/E\); larger dots carry larger weights
+\(2^{-n}A_{n,j}\). The functional is negative on this block although some of the points lie in the grey part.}
+\label{fig:tail}
+\end{figure}
+
+\begin{proposition}\label{prop:crit}
+Let \(G\) be admissible for \(\delta\in[a,b]\), and let \leavevmode\phantomsection\label{nt:xint}{\([x_1,x_2]\subset[1,3]\)}. Suppose that the light scalar, if there is one, has \(x\in[x_1,x_2]\). Let \(P\), \(\kappa\) and \(X_0\) satisfy
+\begin{itemize}
+\item[(i)] \(P(\delta;0,0)<0\);
+\item[(ii)] the tail inequality \eqref{eq:tail};
+\item[(iii)] inequality \eqref{eq:finite}, for some \(n_1\) with \(\Delta+n_1+1\ge X_0\), in the following \leavevmode\phantomsection\label{nt:finr}{finite range}: \(\ell=0\) and \(\Delta\in[x_1,x_2]\); \(\ell=0\) and \(\Delta\in[3,X_0]\); \(\ell=2,4,\dots\) with
+\(\ell+1<X_0\) and \(\Delta\in[\ell+1,X_0]\).
+\end{itemize}
+Then \(\kappa=0\) is impossible, and if \(\kappa>0\),
+\begin{equation}\label{eq:Glow}
+G(1/2)\ge1+\frac{-P(\delta;0,0)}{\kappa\,4^{\delta}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By (H3), (H4) and the assumption on \(x\), every pair in \(S\) lies in the finite range or satisfies \(\Delta\ge X_0\). By \cref{lem:tail}, \(\langle P\rangle_{\Delta,\ell}\le\kappa4^{\delta}\) for all of them. Insert this in \eqref{eq:sum}. Since
+\(\sum c_{\Delta,\ell}\,g_{\Delta,\ell}(\frac12,\frac12)=G(1/2)-1\), we get \(-P(\delta;0,0)\le\kappa4^{\delta}\bigl(G(1/2)-1\bigr)\). The left side is positive.
+\end{proof}
+
+\section{The certificate}\label{sec:cert}
+
+\subsection{Its form}\label{sec:form}
+The certificate is a list of \(182\) functionals. Each consists of rational numbers: the ends \(a,b\) of a cell, an interval \([x_1,x_2]\), an order \(N\in\{11,13,15\}\), the threshold \(X_0\), the
+coefficients \(y_{m,k}\), of which there are \(21\), \(28\) or \(36\), and \(\kappa\). The threshold is \(X_0=32\) for \(N=11\) and \(X_0=40\) for \(N=13\) and \(N=15\). The coefficients are fractions whose denominators are powers of two.
+
+There are \(71\) cells \([a,b]\). They have width \(1/1600\) (the first), \(1/2000\), \(3/8000\), \(1/4000\) or \(1/8000\). Each cell carries a number \(x_c\) and \leavevmode\phantomsection\label{nt:ABC}{two functionals}:
+\begin{itemize}
+\item[(A)] \(\kappa=0\) and \([x_1,x_2]=[x_c,1.23]\);
+\item[(B)] \(\kappa>0\) and \([x_1,x_2]=[2a,x_c]\).
+\end{itemize}
+The first \(20\) cells carry two more:
+\begin{itemize}
+\item[(C)] \(\kappa=0\), with \([x_1,x_2]=[1.23,1.32]\) and with \([x_1,x_2]=[1.32,3]\).
+\end{itemize}
+The functionals were found by linear programming in floating-point arithmetic and rounded. How they were found plays no part in the proof.
+
+\subsection{What is verified in ball arithmetic}\label{sec:ball}
+The verification program uses the ball arithmetic of Arb~\cite{Arb} through its Python interface, with \(320\) bits. A \leavevmode\phantomsection\label{nt:ball}{ball} is an interval with a high-precision midpoint; every operation returns a ball that contains all
+possible exact results. The polynomials \(p_{m,k}\) are first built in exact rational arithmetic from \eqref{eq:p}, with \(h_q\) obtained from Legendre's equation written in the variable \(B\). In \(\delta\), \(P\) is
+expanded exactly about the midpoint of the cell with all powers kept, and \leavevmode\phantomsection\label{nt:dev}{\(v=\delta-(a+b)/2\)} runs over the interval \(|v|\le(b-a)/2\). For each of the \(182\) functionals the program proves the following, for
+\emph{all} \(\delta\) in the cell.
+\begin{enumerate}
+\item \emph{Identity.} \(P(\delta;0,0)<0\).
+\item \emph{Tail.} With \leavevmode\phantomsection\label{nt:unit}{\(\omega=X_0/E\) and \(\tau=J/E^2\)}, the function \(E^{-N}\bigl(P(\delta;E,J)-\kappa4^{a}\bigr)\) is a polynomial in \(\omega\), \(\tau\) and \(v\). It is negative on
+\(0\le\omega\le1\), \(0\le\tau\le1\), including \(\omega=0\). This is shown by expanding about the centre of a rectangle and bounding all other terms, and by halving the rectangle until the bound is negative. It implies \eqref{eq:tail}.
+\item \emph{Finite range.} Inequality \eqref{eq:finite} holds with strict sign on the whole finite range of \cref{prop:crit}. The range of
+\(\Delta\) is covered by \leavevmode\phantomsection\label{nt:box}{boxes} of radius \(1/8\), and \(1/32\) or \(1/16\) for the light scalar. On a box with centre \leavevmode\phantomsection\label{nt:D0}{\(\Delta_0\)} the number \(n_1\) is the largest
+integer for which \(\Delta_0+n_1\le100\). It is the same for all \(\Delta\) in the box, and \(\Delta+n_1+1>99\ge X_0\) there, as \cref{lem:tail} requires. On a box the \leavevmode\phantomsection\label{nt:mom}{moments \(\mu_{e,q}(\Delta)\)}, that is,
+\begin{equation}\label{eq:mom}
+\mu_{e,q}(\Delta)=\sum_{n\le n_1}\sum_j2^{-n}A_{n,j}(\Delta)\,(\Delta+n)^{e}\,\bigl(j(j+1)\bigr)^{q}
+\end{equation}
+are replaced by their Taylor polynomials of degree \(33\) about the centre and a remainder coefficient of order \(34\) enclosed over the whole box. The coefficients \(A_{n,j}\) come from \eqref{eq:rec} and \eqref{eq:A1}. The left side of
+\eqref{eq:finite} is then a polynomial in \(v\) and in the deviation of \(\Delta\) from the centre, and its sign is decided by centred bounds and bisection.
+\item \emph{Lower bound for \(G\)}, for the functionals (B). The number \leavevmode\phantomsection\label{nt:Gm}{\(G_-=1+\min_\delta(-P(\delta;0,0))/(\kappa4^{b})\)} is bounded from below, and the right side of \eqref{eq:cap} is bounded from above
+by evaluating \eqref{eq:gap} in balls on \(64\) subintervals of the cell. The first number exceeds the second by more than \(0.0046\) in every cell: the two bounds are rounded to double precision before they are subtracted, which changes each of them by less than \(10^{-15}\), and the
+smallest difference of the rounded numbers is \(0.004659\).
+\item \emph{Joins}, in exact arithmetic: consecutive cells share an endpoint, the first starts at \(1/2\), the \(71\)st ends at \(1059/2000=0.5295\) and the \(20\)th at \(4081/8000=0.510125\); the intervals
+\([2a,x_c]\), \([x_c,1.23]\), \([1.23,1.32]\) and \([1.32,3]\) meet at their ends; and the boxes in \(\Delta\) cover the finite range.
+\end{enumerate}
+
+\begin{proposition}[computer-assisted]\label{prop:cert}
+All the statements in items 1 to 5 hold for the \(182\) functionals of the certificate.
+\end{proposition}
+
+What has to be trusted is the reduction in \cref{sec:avg,sec:tail}, the verification program and the libraries it uses. The program refuses a functional when it cannot decide a sign.
+
+\subsection{Cells and margins}\label{sec:cells}
+\Cref{tab:cells,tab:above} list the cells. For (A) and (C) the \leavevmode\phantomsection\label{nt:margin}{\emph{proved bound}} is a number that the program proves to be an upper bound, over the finite range and the cell, for the left side of \eqref{eq:finite} divided by \(\sum_{n\le n_1,j}2^{-n}A_{n,j}\), that is, for the
+truncated mean. It depends on the subdivision and can lie much closer to zero than the true maximum. For (B) the table gives the difference between \(G_-\) and the right side of \eqref{eq:cap}, both bounded over the whole cell. The bounds in
+\cref{tab:cells} closest to zero are \(-5.0\cdot10^{-10}\) for (A), in the cell that starts at \(0.52525\), and \(0.004659\) for (B), in the cell that starts at \(0.5285\). In \cref{tab:above} the closest is \(-3.9\cdot10^{-7}\), in the cell that starts at
+\(0.505625\). The right side of \eqref{eq:cap} is at most \(2.33538\) on all the cells. \Cref{fig:cap,fig:margins} show the same data.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_cap.pdf}
+\caption{Part (b). The solid steps are the proved lower bounds for \(G(1/2)\) when \(2\delta\le x\le x_c\); the dashed line is the right side of \eqref{eq:cap}; the dotted line is the value
+of the generalized free field. The solid line lies above the dashed one in every cell, so the two bounds contradict each other.}
+\label{fig:cap}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_margins.pdf}
+\caption{Distance from zero, on a logarithmic scale, of the proved bounds in \cref{tab:cells,tab:above}. Left: functionals (A). The open circles are the largest values found at the ends and midpoints of the boxes, an
+estimate of the true maximum from below; a dot far below its circle can come from a coarse subdivision, but the circles are sampled values and can miss the true maximum. Right: functionals (C), proved bounds only.}
+\label{fig:margins}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let \(1/2<\delta\le0.5295\) and let \(G\) be admissible for \(\delta\). By item 5, \(\delta\) lies in a cell \([a,b]\) of \cref{tab:cells}. At a common end of two cells either cell may be used; \(x_c(\delta)\) is defined there as the
+smaller of the two values. By \cref{prop:cert} the functionals (A), (B) and (C) of the cell satisfy conditions (i) to (iii) of \cref{prop:crit}.
+
+(a) If there is no light scalar, or if there is one with \(x\in[x_c,1.23]\), then \cref{prop:crit} applies to (A) with \(\kappa=0\), which is impossible.
+
+(b) By (a) there is a light scalar, and \(x\ge2\delta\ge2a\). Suppose \(x\le1.23\). Then \(x<x_c\) by (a), so \(x\in[2a,x_c]\), and \cref{prop:crit} for (B) gives
+\(G(1/2)\ge1-P(\delta;0,0)/(\kappa4^{\delta})\ge G_-\). By item 4 this is larger than the right side of \eqref{eq:cap}, a contradiction.
+
+(c) If \(\delta\le0.510125\), one of the first \(20\) cells contains \(\delta\). An \(x\) in \([1.23,3)\) lies in \([1.23,1.32]\) or in \([1.32,3]\), and \cref{prop:crit} for the corresponding functional (C) with \(\kappa=0\) gives a contradiction.
+\end{proof}
+
+At \(\delta=1/2\) the inequalities of the first cell still hold, so nothing in the certificate degenerates as \(\delta\to1/2\); that value is left out of the theorem because \eqref{eq:gap} and \cref{def:H} are stated for \(\delta>1/2\).
+
+\begingroup\small
+\begin{longtable}{lcccc}
+\caption{The \(71\) cells: order \(N\), the number \(x_c\), the proved bound for the functional (A), and for (B) the difference between \(G_-\) and the right side of \eqref{eq:cap}. The ends of the cells and \(x_c\) are exact; the last two columns
+are rounded.}\label{tab:cells}\\
+cell \([a,b]\) & \(N\) & \(x_c\) & (A), proved bound & (B), difference\\ \hline\noalign{\vskip3pt}
+\endfirsthead
+cell \([a,b]\) & \(N\) & \(x_c\) & (A), proved bound & (B), difference\\ \hline\noalign{\vskip3pt}
+\endhead
+\([0.500000,\,0.500625]\) & 11 & 1.0262 & \(-4.0\cdot10^{-5}\) & 0.02756\\
+\([0.500625,\,0.501125]\) & 11 & 1.0272 & \(-3.1\cdot10^{-5}\) & 0.02685\\
+\([0.501125,\,0.501625]\) & 11 & 1.0282 & \(-2.7\cdot10^{-5}\) & 0.02813\\
+\([0.501625,\,0.502125]\) & 11 & 1.0292 & \(-2.4\cdot10^{-5}\) & 0.02715\\
+\([0.502125,\,0.502625]\) & 11 & 1.0302 & \(-1.9\cdot10^{-5}\) & 0.02607\\
+\([0.502625,\,0.503125]\) & 11 & 1.0312 & \(-1.4\cdot10^{-5}\) & 0.02693\\
+\([0.503125,\,0.503625]\) & 11 & 1.0322 & \(-1.1\cdot10^{-5}\) & 0.02634\\
+\([0.503625,\,0.504125]\) & 11 & 1.0332 & \(-8.9\cdot10^{-6}\) & 0.02639\\
+\([0.504125,\,0.504625]\) & 11 & 1.0342 & \(-8.9\cdot10^{-6}\) & 0.02624\\
+\([0.504625,\,0.505125]\) & 13 & 1.0354 & \(-1.8\cdot10^{-6}\) & 0.02669\\
+\([0.505125,\,0.505625]\) & 13 & 1.0369 & \(-7.1\cdot10^{-6}\) & 0.02621\\
+\([0.505625,\,0.506125]\) & 13 & 1.0384 & \(-3.5\cdot10^{-6}\) & 0.02533\\
+\([0.506125,\,0.506625]\) & 13 & 1.0399 & \(-2.6\cdot10^{-6}\) & 0.02458\\
+\([0.506625,\,0.507125]\) & 13 & 1.0414 & \(-4.8\cdot10^{-6}\) & 0.02414\\
+\([0.507125,\,0.507625]\) & 13 & 1.0429 & \(-5.6\cdot10^{-6}\) & 0.02333\\
+\([0.507625,\,0.508125]\) & 13 & 1.0444 & \(-4.6\cdot10^{-6}\) & 0.02266\\
+\([0.508125,\,0.508625]\) & 13 & 1.0459 & \(-4.5\cdot10^{-6}\) & 0.02204\\
+\([0.508625,\,0.509125]\) & 13 & 1.0474 & \(-4.2\cdot10^{-6}\) & 0.02118\\
+\([0.509125,\,0.509625]\) & 13 & 1.0489 & \(-4.3\cdot10^{-6}\) & 0.02055\\
+\([0.509625,\,0.510125]\) & 13 & 1.0502 & \(-4.5\cdot10^{-6}\) & 0.02003\\
+\([0.510125,\,0.510625]\) & 13 & 1.0511 & \(-3.9\cdot10^{-6}\) & 0.02023\\
+\([0.510625,\,0.511125]\) & 13 & 1.0520 & \(-3.5\cdot10^{-6}\) & 0.02008\\
+\([0.511125,\,0.511625]\) & 13 & 1.0529 & \(-3.3\cdot10^{-6}\) & 0.02027\\
+\([0.511625,\,0.512125]\) & 13 & 1.0538 & \(-5.4\cdot10^{-7}\) & 0.02019\\
+\([0.512125,\,0.512625]\) & 13 & 1.0547 & \(-5.8\cdot10^{-7}\) & 0.02022\\
+\([0.512625,\,0.513125]\) & 13 & 1.0556 & \(-8.5\cdot10^{-7}\) & 0.02025\\
+\([0.513125,\,0.513625]\) & 13 & 1.0565 & \(-9.0\cdot10^{-7}\) & 0.01993\\
+\([0.513625,\,0.514125]\) & 13 & 1.0574 & \(-7.9\cdot10^{-7}\) & 0.01995\\
+\([0.514125,\,0.514625]\) & 13 & 1.0583 & \(-9.0\cdot10^{-7}\) & 0.02006\\
+\([0.514625,\,0.515125]\) & 13 & 1.0592 & \(-8.7\cdot10^{-7}\) & 0.02001\\
+\([0.515125,\,0.515625]\) & 13 & 1.0601 & \(-1.2\cdot10^{-6}\) & 0.02023\\
+\([0.515625,\,0.516125]\) & 13 & 1.0610 & \(-1.4\cdot10^{-6}\) & 0.02014\\
+\([0.516125,\,0.516625]\) & 13 & 1.0619 & \(-1.2\cdot10^{-6}\) & 0.02022\\
+\([0.516625,\,0.517125]\) & 13 & 1.0628 & \(-5.6\cdot10^{-8}\) & 0.02007\\
+\([0.517125,\,0.517625]\) & 13 & 1.0637 & \(-7.2\cdot10^{-7}\) & 0.02017\\
+\([0.517625,\,0.518125]\) & 13 & 1.0646 & \(-6.3\cdot10^{-7}\) & 0.02002\\
+\([0.518125,\,0.518625]\) & 13 & 1.0655 & \(-5.7\cdot10^{-7}\) & 0.02013\\
+\([0.518625,\,0.519125]\) & 13 & 1.0664 & \(-5.1\cdot10^{-7}\) & 0.01998\\
+\([0.519125,\,0.519625]\) & 13 & 1.0673 & \(-3.1\cdot10^{-7}\) & 0.01996\\
+\([0.519625,\,0.520125]\) & 13 & 1.0684 & \(-2.1\cdot10^{-7}\) & 0.01977\\
+\([0.520125,\,0.520625]\) & 13 & 1.0698 & \(-1.2\cdot10^{-7}\) & 0.01924\\
+\([0.520625,\,0.521125]\) & 13 & 1.0711 & \(-3.7\cdot10^{-7}\) & 0.01869\\
+\([0.521125,\,0.521625]\) & 13 & 1.0726 & \(-3.5\cdot10^{-7}\) & 0.01807\\
+\([0.521625,\,0.522125]\) & 13 & 1.0740 & \(-3.2\cdot10^{-7}\) & 0.01769\\
+\([0.522125,\,0.522625]\) & 13 & 1.0754 & \(-2.9\cdot10^{-7}\) & 0.01699\\
+\([0.522625,\,0.523125]\) & 13 & 1.0767 & \(-2.6\cdot10^{-7}\) & 0.01667\\
+\([0.523125,\,0.523625]\) & 13 & 1.0782 & \(-2.3\cdot10^{-7}\) & 0.01617\\
+\([0.523625,\,0.524125]\) & 13 & 1.0795 & \(-2.3\cdot10^{-8}\) & 0.01580\\
+\([0.524125,\,0.524625]\) & 13 & 1.0810 & \(-2.3\cdot10^{-9}\) & 0.01519\\
+\([0.524625,\,0.525000]\) & 13 & 1.0820 & \(-7.1\cdot10^{-9}\) & 0.01517\\
+\([0.525000,\,0.525250]\) & 13 & 1.0829 & \(-3.8\cdot10^{-8}\) & 0.01508\\
+\([0.525250,\,0.525500]\) & 13 & 1.0838 & \(-5.0\cdot10^{-10}\) & 0.01464\\
+\([0.525500,\,0.525750]\) & 13 & 1.0846 & \(-5.7\cdot10^{-8}\) & 0.01443\\
+\([0.525750,\,0.526000]\) & 13 & 1.0855 & \(-1.8\cdot10^{-7}\) & 0.01408\\
+\([0.526000,\,0.526250]\) & 13 & 1.0864 & \(-1.7\cdot10^{-7}\) & 0.01372\\
+\([0.526250,\,0.526500]\) & 13 & 1.0873 & \(-3.0\cdot10^{-8}\) & 0.01355\\
+\([0.526500,\,0.526750]\) & 13 & 1.0881 & \(-1.4\cdot10^{-7}\) & 0.01325\\
+\([0.526750,\,0.527000]\) & 13 & 1.0890 & \(-1.3\cdot10^{-7}\) & 0.01285\\
+\([0.527000,\,0.527250]\) & 13 & 1.0899 & \(-7.4\cdot10^{-8}\) & 0.01266\\
+\([0.527250,\,0.527500]\) & 13 & 1.0908 & \(-1.1\cdot10^{-7}\) & 0.00911\\
+\([0.527500,\,0.527750]\) & 13 & 1.0917 & \(-4.7\cdot10^{-8}\) & 0.01218\\
+\([0.527750,\,0.528000]\) & 13 & 1.0935 & \(-2.3\cdot10^{-8}\) & 0.00816\\
+\([0.528000,\,0.528250]\) & 13 & 1.0944 & \(-7.2\cdot10^{-8}\) & 0.00541\\
+\([0.528250,\,0.528500]\) & 13 & 1.0953 & \(-8.5\cdot10^{-8}\) & 0.00518\\
+\([0.528500,\,0.528750]\) & 13 & 1.0972 & \(-9.6\cdot10^{-8}\) & 0.00466\\
+\([0.528750,\,0.528875]\) & 15 & 1.0975 & \(-5.5\cdot10^{-9}\) & 0.01006\\
+\([0.528875,\,0.529000]\) & 15 & 1.0975 & \(-2.7\cdot10^{-8}\) & 0.00943\\
+\([0.529000,\,0.529125]\) & 15 & 1.0975 & \(-1.3\cdot10^{-8}\) & 0.00943\\
+\([0.529125,\,0.529250]\) & 15 & 1.0975 & \(-5.8\cdot10^{-8}\) & 0.00893\\
+\([0.529250,\,0.529375]\) & 15 & 1.0975 & \(-2.6\cdot10^{-7}\) & 0.00512\\
+\([0.529375,\,0.529500]\) & 15 & 1.0975 & \(-1.9\cdot10^{-7}\) & 0.00518\\
+\end{longtable}
+
+\begin{longtable}{lcc}
+\caption{The functionals (C): proved bounds for the two intervals of \(x\), rounded.}\label{tab:above}\\
+cell \([a,b]\) & \(x\in[1.23,1.32]\) & \(x\in[1.32,3]\)\\ \hline\noalign{\vskip3pt}
+\endfirsthead
+cell \([a,b]\) & \(x\in[1.23,1.32]\) & \(x\in[1.32,3]\)\\ \hline\noalign{\vskip3pt}
+\endhead
+\([0.500000,\,0.500625]\) & \(-4.2\cdot10^{-4}\) & \(-1.1\cdot10^{-3}\)\\
+\([0.500625,\,0.501125]\) & \(-2.3\cdot10^{-4}\) & \(-8.9\cdot10^{-4}\)\\
+\([0.501125,\,0.501625]\) & \(-5.8\cdot10^{-5}\) & \(-9.2\cdot10^{-4}\)\\
+\([0.501625,\,0.502125]\) & \(-2.8\cdot10^{-4}\) & \(-5.1\cdot10^{-4}\)\\
+\([0.502125,\,0.502625]\) & \(-2.7\cdot10^{-4}\) & \(-8.1\cdot10^{-4}\)\\
+\([0.502625,\,0.503125]\) & \(-2.6\cdot10^{-4}\) & \(-7.6\cdot10^{-4}\)\\
+\([0.503125,\,0.503625]\) & \(-3.2\cdot10^{-4}\) & \(-6.7\cdot10^{-4}\)\\
+\([0.503625,\,0.504125]\) & \(-1.7\cdot10^{-4}\) & \(-6.0\cdot10^{-4}\)\\
+\([0.504125,\,0.504625]\) & \(-4.1\cdot10^{-5}\) & \(-3.0\cdot10^{-4}\)\\
+\([0.504625,\,0.505125]\) & \(-2.1\cdot10^{-5}\) & \(-1.1\cdot10^{-4}\)\\
+\([0.505125,\,0.505625]\) & \(-1.2\cdot10^{-5}\) & \(-1.2\cdot10^{-4}\)\\
+\([0.505625,\,0.506125]\) & \(-3.9\cdot10^{-7}\) & \(-9.6\cdot10^{-5}\)\\
+\([0.506125,\,0.506625]\) & \(-1.9\cdot10^{-5}\) & \(-2.7\cdot10^{-4}\)\\
+\([0.506625,\,0.507125]\) & \(-2.3\cdot10^{-5}\) & \(-1.8\cdot10^{-4}\)\\
+\([0.507125,\,0.507625]\) & \(-6.3\cdot10^{-6}\) & \(-9.4\cdot10^{-5}\)\\
+\([0.507625,\,0.508125]\) & \(-1.9\cdot10^{-5}\) & \(-4.2\cdot10^{-5}\)\\
+\([0.508125,\,0.508625]\) & \(-8.7\cdot10^{-6}\) & \(-1.9\cdot10^{-5}\)\\
+\([0.508625,\,0.509125]\) & \(-4.2\cdot10^{-6}\) & \(-9.9\cdot10^{-6}\)\\
+\([0.509125,\,0.509625]\) & \(-4.8\cdot10^{-7}\) & \(-1.8\cdot10^{-5}\)\\
+\([0.509625,\,0.510125]\) & \(-3.8\cdot10^{-6}\) & \(-8.2\cdot10^{-6}\)\\
+\end{longtable}
+\endgroup
+
+\section{Independence of the verification}\label{sec:indep}
+Two programs have checked the inequalities. The first belongs to the computation that produced the functionals. The second, described in \cref{sec:ball}, was written separately, and \cref{prop:cert} rests on it. From the files of the
+first computation its checks use only the numbers \(y_{m,k}\), \(\kappa\), \(a\), \(b\), \([x_1,x_2]\), \(N\) and \(X_0\). The two programs differ in the following steps.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}}
+step & first program & second program\\ \hline\noalign{\vskip3pt}
+arithmetic & doubles rounded outward after each operation & Arb balls, \(320\) bits\\
+\(h_q\) & composition of power series & Legendre's equation in the variable \(B\)\\
+\(\delta\) in a cell & Bernstein form, all control polynomials & Taylor expansion at the midpoint, all orders\\
+tail & exact integer Bernstein subdivision & centred forms in balls, subdivision\\
+finite range & midpoint value and derivative bound on small cells & Taylor models of order \(34\) on boxes\\
+levels & \(28\) or \(56\) beyond \(X_0\) & all \(n\le n_1\), that is, \(E\le100\) at the centre of a box\\
+right side of \eqref{eq:cap} & floating point at the ends of the cell & balls over the whole cell
+\end{tabular}
+\end{center}
+
+The second program was written with knowledge of the first, and both use the reduction of \cref{sec:avg,sec:tail}, which was derived again by hand for the second. The two agree on all \(182\) functionals.
+
+The second program was tested on known answers. The polynomials \(p_{m,k}\) agree with the function itself at small \(t\) and \(b\). The recursion \eqref{eq:rec} satisfies the Casimir equation identically in rational arithmetic for six pairs \((\Delta,\ell)\) and eight levels.
+Generalized free fields at \(\delta=0.5003\), \(0.5201\) and \(0.52945\) were expanded in blocks by successive subtraction, without a closed formula for the coefficients. In each of the three expansions \(703\) operators were found, all with positive coefficients;
+\(G(1/2)-1\) equals \(1+4^{-\delta}\) to \(2\cdot10^{-22}\), and the sum rule \eqref{eq:sum} closes with an error between \(2\cdot10^{-11}\) and \(3\cdot10^{-8}\) when operators and levels up to \(72\) are kept, against identity terms between
+\(6\cdot10^{-7}\) and \(0.6\). The program also has to refuse false statements. In three cells it was given seven altered statements each: the light scalar started at \(2\delta\), the light scalar taken up to \(1.45\), the signs of all \(y_{m,k}\) reversed, one
+coefficient multiplied by \(1.001\), one multiplied by \(1.01\), a functional (B) with \(\kappa\) replaced by \(0\), and the cell moved by \(0.01\). It refused all \(21\).
+
+The number of levels matters. For the functional (A) on \([0.524625,0.525]\), at \(\ell=2\), \(\delta=0.525\) and \(\Delta\) near \(5.225\), the largest value of the truncated mean found on a fine grid is \(1.6\cdot10^{-7}\) if only \(E\le72\) is kept, and \(-5.25\cdot10^{-8}\) with \(E\le100\) and with
+\(E\le140\). By \cref{lem:tail} a truncated sum can only err on the unfavourable side, so a short sum can fail to prove a true inequality but cannot prove a false one.
+
+\section{Open problems}\label{sec:open}
+\begin{itemize}
+\item \emph{The additional bound.} Part (b) and \cref{cor:low} depend on \eqref{eq:cap}. Its derivation in \cref{sec:app} is conditional on~\cite{Hua1,Hua2}.
+\item \emph{The interval \([2\delta,x_c)\) without the additional bound.} The point \(x=2\delta\) cannot be excluded from (H1)--(H4). We do not know how far \(x_c\) can be lowered towards \(2\delta\).
+\item \emph{The strip \(1.23<x<3/2\) for \(0.510125<\delta\le0.5295\).} The numerical results of~\cite{EPPRSV} suggest that much of it can be excluded from the single correlator, but not the Ising point itself. How far do certified
+functionals of moderate order reach?
+\item \emph{Larger \(\delta\).} The cells stop at \(0.5295\). Their width decreases from \(1/1600\) to \(1/8000\) along the way.
+\item \emph{More than one light scalar.} Condition (H4) cannot be dropped in the proof as it stands: a functional for one interval of \(x\) says nothing when a second light scalar lies in another interval. The condition \(x\ge2\delta\) is a hypothesis as well.
+\item \emph{The lattice model.} Whether the scaling limit of the critical Ising model satisfies (H1)--(H4) is not addressed here. Convergence of the critical model to a unique conformal limit is claimed in preprints of Chang, Liu, Ma and Xu~\cite{CLMX1,CLMX2}; we do not use it.
+\item \emph{Formal verification.} The certificate is finite, and the reduction is elementary. A formal proof in a proof assistant has not been attempted.
+\end{itemize}
+
+\section*{Code and data availability}
+The proof of \cref{thm:main} uses computer code. The certificate, the programs and their output are deposited in \repourl. The certificate consists of the two files \texttt{cells.jsonl} and \texttt{above.jsonl}, which contain the \(182\) functionals of
+\cref{sec:form} as fractions. The inequalities of \cref{sec:ball} are verified by the program \texttt{rv.py} with its driver \texttt{rrun.py}; the driver also checks that the boxes cover the finite range, and the program \texttt{rfinal.py} then checks the other joins of item 5 and
+item 4 of \cref{sec:ball} and prints the rows of \cref{tab:cells,tab:above}. The entries of the tables are taken from the output of the two commands
+\begin{center}
+\texttt{EMAX=100 python rrun.py all100 4 all > all100.out}\\
+\texttt{python rfinal.py all100.json > final.out}
+\end{center}
+run with Python~3.9.6 and python-flint~0.6.0. The commands are for a Unix shell; \texttt{rrun.py} writes \texttt{all100.json}, which the second command reads. The setting \texttt{EMAX=100} is the number \(100\) in item 3 of \cref{sec:ball}. It has to be given: without it the driver stops at \(E\le72\), and
+the functional (A) on \([0.524625,0.525]\) is then not verified: its truncated sum is positive at a point (\cref{sec:indep}). Sixteen of the \(182\) functionals, this one among them, were run with \(E\le72\), and the other fifteen were verified. The first command takes about three minutes on four cores.
+
+The driver \texttt{rrun\_print.py} is \texttt{rrun.py} with one added line, which prints the value of \texttt{EMAX}. The commands
+\begin{center}
+\texttt{EMAX=100 python rrun\_print.py rerun100 4 all > rerun100.out}\\
+\texttt{python rfinal.py rerun100.json > rerun\_final.out}
+\end{center}
+print ``\texttt{EMAX 100}'' and ``\texttt{passed 182 of 182}'' and write a file \texttt{rerun100.json} identical to \texttt{all100.json} and a file \texttt{rerun\_final.out} identical to \texttt{final.out}. The files \texttt{all100.out} and \texttt{rerun100.out} contain running times. Apart from the line with \texttt{EMAX},
+they differ only in the lines that report these times. The file \texttt{all100.verdicts.txt} consists of the \(182\) verdict lines of \texttt{all100.out} and its last line without the running time; the same lines of \texttt{rerun100.out} give an identical file. The deposited files have the following SHA-256 values.
+\begin{center}\footnotesize
+\begin{tabular}{ll}
+\texttt{cells.jsonl} & \texttt{fef0c3dd789e884c5a35897ab2f28ceb37a6c9734820809b4377ffd8c2336fb3}\\
+\texttt{above.jsonl} & \texttt{9ae7b47f76699fe1ef4ed3e0634a22153d3d0114315f4da48400c1f82fce1e62}\\
+\texttt{rv.py} & \texttt{fb20eea1f917965edb1df698092df030689f1b2f3474344ecdd47f7d2fea58ea}\\
+\texttt{rrun.py} & \texttt{0589918d64203ae1ef684b9942d544cbe84c4db8b7cbba11085a83b76cd634ed}\\
+\texttt{rrun\_print.py} & \texttt{54ca1896054b2001952be64d6bfd8f0bc5e79b14bf8b4f9c0f04ba32c696aa6a}\\
+\texttt{rfinal.py} & \texttt{f02afa7d74b3817d0827985b35d25256f5bbdb7e1c98af610af095e87c3f7e07}\\
+\texttt{all100.json} & \texttt{6d560c3c995f2bf67ab63ea611c79c5f81ca48c80f2f23d8688e3a9fbf051b8d}\\
+\texttt{all100.out} & \texttt{d52290ab8579526857070be6a81d1cc644e1bbc29afaa2306317a70ad17ea854}\\
+\texttt{rerun100.out} & \texttt{65dfd4b08e604d0ceae9fd23a1ed5f79ce036e11cfef5d63b9a8c05f9b60e300}\\
+\texttt{all100.verdicts.txt} & \texttt{9a3836b63616b950bbecf838f7d62a9b5d917b722d2c740db54663ea4ce42b7b}\\
+\texttt{final.out} & \texttt{4b4c98cd92044fd15029260dbcd56bb7bf3072139e205a02f47d426816b5417a}\\
+\end{tabular}
+\end{center}
+The file \texttt{SHA256SUMS} of the deposit lists the values for all its files.
+
+The \href{https://github.com/yspennstate/math-brain-public}{Math Brain} project~\cite{MathBrainRepo,MathBrainPaper} and the
+Brain Framework~\cite{BrainFramework} describe the method of the research project to which this paper belongs.
+The Math Brain research atlas is online at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with Claude (Anthropic), Codex (OpenAI) and Gemini (Google) agents connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain
+framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The block expansion, its recursion and the use of linear functionals are taken from the literature cited in the text, and the two statements used in \cref{sec:app} are
+those of~\cite{Hua1,Hua2}. Claude agents (Anthropic) found and wrote the argument and the certificates, and wrote this text. A separate Claude agent derived the reduction again and verified all \(182\) functionals with its own code. A third, independent Claude agent reviewed the paper and the second computation as a referee, recomputed sample values with its own code, and
+pointed out \cref{cor:ree}. The derivation in \cref{sec:app} was
+written by an OpenAI Codex agent of the project, and the same separate Claude agent read it line by line; the proofs in~\cite{Hua1,Hua2} were not checked. No proof assistant was used. No mathematician has refereed the paper. The author stands
+behind every mathematical claim, citation and any remaining error, and assumes full scholarly responsibility.
+
+\appendix
+\section{The additional bound from two preprints}\label{sec:app}
+This appendix derives \eqref{eq:cap} for a four-point function that is obtained from the critical Ising model in the way described in~\cite{Hua2}. Nothing in it is used in the proof of \cref{thm:main}, where \eqref{eq:cap} is a hypothesis.
+
+\step{Inputs.} We use two statements. The first is Theorem~4.2 of~\cite{Hua1}. Let \leavevmode\phantomsection\label{nt:Gcal}{\(\mathcal G(u,v)\)} be the two-point function at the sites \leavevmode\phantomsection\label{nt:uvs}{\(u\), \(v\)} of a zero-field ferromagnetic Ising model on a finite graph, or of a free infinite-volume limit, let \leavevmode\phantomsection\label{nt:U4}{\(U\)} be the \leavevmode\phantomsection\label{nt:cum}{fourth cumulant}, that is, the four-point
+function minus the three products of two-point functions, let \leavevmode\phantomsection\label{nt:bu}{\(b_u\ge0\)} be finitely supported weights and \leavevmode\phantomsection\label{nt:ai}{\(a_i\)}, \(1\le i\le4\), sites. With \leavevmode\phantomsection\label{nt:gi}{\(g_i(u)=\mathcal G(a_i,u)\)} and \leavevmode\phantomsection\label{nt:Hij}{\(H_{ij}(u,v)=g_i(u)g_j(v)+g_i(v)g_j(u)\)},
+\begin{equation}\label{eq:hua}
+\Bigl(\sum_ub_u\prod_{i=1}^4g_i(u)\Bigr)^2\le-\frac k2\,U(a_1,\dots,a_4)\sum_{u,v}b_ub_v\,\mathcal G(u,v)^2\sum_{ij|kl}H_{ij}(u,v)H_{kl}(u,v),
+\end{equation}
+where \leavevmode\phantomsection\label{nt:pair}{\(ij|kl\)} runs over the three partitions of \(\{1,2,3,4\}\) into pairs and \(k\) is the constant in \eqref{eq:gap}.
+
+The second consists of parts of~\cite{Hua2}: for the critical nearest-neighbour model on the cubic lattice, the two- and four-point functions at distinct points, divided by the appropriate powers of the two-point function at distance \leavevmode\phantomsection\label{nt:Rs}{\(R\)}, converge as
+\(R\to\infty\) without passing to a subsequence, and the limits are conformally covariant with one dimension \(\delta\), where \(1/2<\delta<3/4\) (Theorem~1.1 combined with Section~3.5); and the lattice two-point function at max-norm distance \(r\) is bounded above and below by constant
+multiples of its value on the axis at distance \(r\) (Theorem~3.2). In~\cite{Hua2} the fields are normalised by the variance of a smeared block sum; this differs from the normalisation used here by a factor that has a positive limit.
+
+\begin{proposition}\label{prop:cap}
+Assume these statements, and let \(G\) be the limiting four-point function divided by the product of the two-point functions of the pairs \(12\) and \(34\). Then \eqref{eq:cap} holds.
+\end{proposition}
+
+\begin{proof}
+Put \leavevmode\phantomsection\label{nt:p}{\(p=2\delta\)}, so \(1<p<3/2\), and normalize the limiting two-point function to \(|u-v|^{-p}\).
+
+\step{Passage to the limit.} Place the points \(a_i\) at distinct positions scaled by \(R\), and take \(b_u=R^{-3}\beta(u/R)\), with \leavevmode\phantomsection\label{nt:betaw}{\(\beta\ge0\)} continuous, of compact support and zero near the \(a_i\). Both sides of \eqref{eq:hua} have degree eight in the unit of the two-point
+function, which cancels. Away from \(u=v\) the sums converge to integrals. By convergence along all \(R\) the two-point function on the axis is regularly varying with exponent \(-p\), so by Potter's bounds~\cite[Theorem~1.5.6]{BGT} and the second input the rescaled two-point function is at most a
+constant times \((|u-v|+1/R)^{-p-\varepsilon}\), for any fixed \leavevmode\phantomsection\label{nt:eps}{\(\varepsilon>0\)}. Since \(2p<3\) we may take \(2(p+\varepsilon)<3\), and the part of the double sum with \(|u-v|\) at most a small \leavevmode\phantomsection\label{nt:rho}{\(\rho>0\)} is \(O((\rho+1/R)^{3-2(p+\varepsilon)})\), which tends to zero with \(\rho\) and \(1/R\). So
+\eqref{eq:hua} holds in the limit, with integrals against \(\beta\).
+
+\step{The sphere.} Let \leavevmode\phantomsection\label{nt:Sph}{\(\mathbf S^3\)} be the unit sphere in four-dimensional space with its uniform probability measure \leavevmode\phantomsection\label{nt:sm}{\(\sigma\)} and the chordal distance. Under stereographic projection with \leavevmode\phantomsection\label{nt:w}{\(w(u)=2/(1+|u|^2)\)} chords satisfy
+\(|X-Y|^2=w(u)w(v)|u-v|^2\), and \(\sigma\) has density proportional to \(w^3\). In \eqref{eq:hua} the two-point functions at a variable of integration \(u\) have total exponent \(4p\) in the distance, and their product is the corresponding product of powers of chords times \(w(u)^{2p}\), powers of the \(w(a_i)\) and, on the right, the same power of \(w\) at the other variable of integration; so with \(\beta=\chi\,w^{3-2p}\), up to a constant, all factors \(w\) at the integration variables
+are absorbed; here \leavevmode\phantomsection\label{nt:chi}{\(\chi\)} is a cutoff. Those at the points \(a_i\) cancel between the two sides. Let \(\chi\) increase to \(1\). By monotone convergence, now with \(a_i\in\mathbf S^3\), \(g_i(X)=|X-a_i|^{-p}\), \leavevmode\phantomsection\label{nt:fij}{\(f_{ij}=g_ig_j\)}, and \leavevmode\phantomsection\label{nt:I}{\(I\)} for the integral of the product of the four \(g_i\),
+\begin{equation}\label{eq:sph}
+I^2\le-2k\,U\sum_{ij|kl}\iint f_{ij}(X)\,|X-Y|^{-2p}f_{kl}(Y)\,d\sigma(X)\,d\sigma(Y),\qquad I=\int\prod_{i=1}^4g_i\,d\sigma .
+\end{equation}
+The factor is \(2k=4\cdot k/2\), because each product \(H_{ij}H_{kl}\) has four terms and among the twelve terms each partition occurs four times, by the symmetry of the kernel.
+
+\step{One-point integrals.} If \(X\) is uniform on \(\mathbf S^3\), then \(|X-a|^2/4\) has the Beta distribution with parameters \(3/2\) and \(3/2\). Hence \(\int|X-a|^{-2s}d\sigma=M(s)\) for \(s<3/2\), and differentiating at \(s=0\), \(\int\log|X-a|\,d\sigma=\frac14\). By Jensen's inequality
+\(I\ge\exp(-4p\cdot\frac14)=e^{-p}\).
+
+\step{A correlation inequality.} Let \leavevmode\phantomsection\label{nt:XY}{\((X,Y)\)} have density \(|X-Y|^{-2p}/M(p)\) with respect to \(\sigma\otimes\sigma\); write \leavevmode\phantomsection\label{nt:Ex}{\(\mathbf E\)} for expectations. Both marginals are uniform. We claim that for vectors \leavevmode\phantomsection\label{nt:uv}{\(u,v\)} with \(u\cdot v\le0\),
+\begin{equation}\label{eq:corr}
+\mathbf E\,e^{u\cdot X+v\cdot Y}\le\mathbf E\,e^{u\cdot X}\;\mathbf E\,e^{v\cdot Y},
+\end{equation}
+and that the same holds with \(Y=X\). Since \(|X-Y|^{-2p}=(2-2X\cdot Y)^{-p}\) is a positive integral of functions \(e^{\theta X\cdot Y}\) over \leavevmode\phantomsection\label{nt:theta}{\(\theta\ge0\)}, the law of \((X,Y)\) is a mixture of laws with density proportional to \(e^{\theta X\cdot Y}\), all with uniform marginals. For such a law
+\(\mathbf E[e^{v\cdot Y}\mid X]\) is a function \leavevmode\phantomsection\label{nt:h}{\(h\)} of \(v\cdot X\), given through a power series \leavevmode\phantomsection\label{nt:L}{\(L\)} by
+\[
+h(r)=\frac{L\bigl(|v|^2+\theta^2+2\theta r\bigr)}{L(\theta^2)},\qquad L(r)=\sum_{n\ge0}\frac{r^n}{(2n)!}\int X_1^{2n}\,d\sigma ,
+\]
+where \leavevmode\phantomsection\label{nt:X1}{\(X_1\)} is a coordinate of \(X\). So \(h\) is increasing and convex. In the case \(Y=X\) take \(h(r)=e^{r}\).
+
+If \(u\) or \(v\) is zero there is nothing to prove. Otherwise let \leavevmode\phantomsection\label{nt:vp}{\(v'\)} be orthogonal to \(u\) with \(|v'|=|v|\). Then \(u\cdot(v'-v)\ge0\). The reflection that interchanges \(v\) and \(v'\) preserves \(\sigma\), and pairing \(X\) with its image shows that
+\(\mathbf E\,e^{u\cdot X}\bigl(h(v'\cdot X)-h(v\cdot X)\bigr)\ge0\), since on each pair the differences of the two factors have the same sign. So it is enough to bound \(\mathbf E\,e^{u\cdot X}h(v'\cdot X)\). Condition on \leavevmode\phantomsection\label{nt:Tabs}{\(\mathsf T=|v'\cdot X|/|v'|\)}. Given \(\mathsf T\), the sign of
+\(v'\cdot X\) is independent of the other coordinates. The conditional mean of \(h(v'\cdot X)\) is \(\frac12\bigl(h(|v|\mathsf T)+h(-|v|\mathsf T)\bigr)\), which increases with \(\mathsf T\) by convexity. The conditional mean of \(e^{u\cdot X}\) is a power series in \(1-\mathsf T^2\) with
+non-negative coefficients, so it decreases with \(\mathsf T\). An increasing and a decreasing function of one random variable have non-positive covariance. This proves \eqref{eq:corr}, because \(\mathbf E\,h(v'\cdot X)=\mathbf E\,h(v\cdot X)=\mathbf E\,e^{v\cdot Y}\).
+
+\step{Conclusion.} Let \(a_i\cdot a_j\le0\) for \(i\ne j\). Each \(g_i(X)=(2-2a_i\cdot X)^{-p/2}\) is a positive mixture of functions \(e^{\theta a_i\cdot X}\) with \(\theta\ge0\), and non-negative combinations of \(a_i,a_j\) have non-positive inner product with those of \(a_k,a_l\). By
+\eqref{eq:corr}, first for \((X,Y)\) and then with \(Y=X\) inside each pair,
+\[
+\iint f_{ij}(X)|X-Y|^{-2p}f_{kl}(Y)\,d\sigma\,d\sigma\le M(p)\int f_{ij}\,d\sigma\int f_{kl}\,d\sigma\le M(p)\,M(p/2)^4 .
+\]
+With \eqref{eq:sph} and \(I\ge e^{-p}\) this gives \(-U\ge e^{-2p}/\bigl(6k\,M(p)M(p/2)^4\bigr)=2^{-p}\operatorname{gap}(p)\).
+
+Now let \(a_1,a_2,a_3,a_4\) be the vertices of a square on a great circle, in cyclic order. Their inner products are \(0\) and \(-1\), the sides are \(\sqrt2\) and the diagonals \(2\), so \(|z|=|1-z|=\frac12\), that is, \(z=\zb=\frac12\). The product of the two-point functions of the pairs \(12\) and
+\(34\) is \(2^{-p}\), and the three products of two-point functions divided by it add up to \(2+2^{-p}\). Therefore \(G(1/2)=2+2^{-p}+2^{p}U\le2+2^{-p}-\operatorname{gap}(p)\).
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BGT} N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels, \emph{Regular Variation}, Encyclopedia of Mathematics and its Applications 27, Cambridge University Press, 1987.
+\bibitem{CDEHKLMPS} C.-H.~Chang, V.~Dommes, R.~S.~Erramilli, A.~Homrich, P.~Kravchuk, A.~Liu, M.~S.~Mitchell, D.~Poland and D.~Simmons-Duffin, \emph{Bootstrapping the 3d Ising stress tensor}, J. High Energy Phys. 03 (2025) 136,
+doi:10.1007/JHEP03(2025)136, arXiv:2411.15300.
+\bibitem{CLMX1} C.-M.~Chang, R.~Liu, W.-J.~Ma and F.~Xu, \emph{From the 3D lattice Ising model to the Ising CFT. I. A non-Gaussian interacting quantum field theory}, Hexagon:2612.02172v1, December 2026, \url{https://hexagonmath.org/2612.02172v1}.
+\bibitem{CLMX2} C.-M.~Chang, R.~Liu, W.-J.~Ma and F.~Xu, \emph{From the 3D lattice Ising model to the Ising CFT. II. A unique conformal field theory}, Hexagon:2612.03251v1, December 2026, \url{https://hexagonmath.org/2612.03251v1}.
+\bibitem{EPPRSV} S.~El-Showk, M.~F.~Paulos, D.~Poland, S.~Rychkov, D.~Simmons-Duffin and A.~Vichi, \emph{Solving the 3D Ising model with the conformal bootstrap}, Phys. Rev. D 86 (2012), 025022, doi:10.1103/PhysRevD.86.025022, arXiv:1203.6064.
+\bibitem{GZ} K.~Ghosh and Z.~Zheng, \emph{Bootstrapping 3D conformal field theories with product analytic functionals}, preprint, 2026, arXiv:2608.06497.
+\bibitem{HR} M.~Hogervorst and S.~Rychkov, \emph{Radial coordinates for conformal blocks}, Phys. Rev. D 87 (2013), 106004, doi:10.1103/PhysRevD.87.106004, arXiv:1303.1111.
+\bibitem{Hua1} T.~C.~Huang, \emph{A one-bubble inequality and non-Gaussian limits of the critical three-dimensional Ising model}, preprint, 12 December 2026, Hexagon:2612.01421v1, \url{https://hexagonmath.org/2612.01421v1}.
+\bibitem{Hua2} T.~C.~Huang, \emph{Construction of the three-dimensional Ising conformal field theory}, preprint, version 2, 16 December 2026, Hexagon:2612.02399v2, \url{https://hexagonmath.org/2612.02399v2}.
+\bibitem{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017), 1281--1292, doi:10.1109/TC.2017.2690633, arXiv:1611.02831.
+\bibitem{KPS} F.~Kos, D.~Poland and D.~Simmons-Duffin, \emph{Bootstrapping mixed correlators in the 3D Ising model}, J. High Energy Phys. 11 (2014) 109, doi:10.1007/JHEP11(2014)109, arXiv:1406.4858.
+\bibitem{KPSV} F.~Kos, D.~Poland, D.~Simmons-Duffin and A.~Vichi, \emph{Precision islands in the Ising and \(O(N)\) models}, J. High Energy Phys. 08 (2016) 036, doi:10.1007/JHEP08(2016)036, arXiv:1603.04436.
+\bibitem{KMP} P.~Kravchuk, D.~Maz\'a\v{c} and S.~Pal, \emph{Automorphic spectra and the conformal bootstrap}, Commun. Am. Math. Soc. 4 (2024), 1--63, doi:10.1090/cams/26, arXiv:2111.12716.
+\bibitem{PREE} D.~Pappadopulo, S.~Rychkov, J.~Espin and R.~Rattazzi, \emph{OPE convergence in conformal field theory}, Phys. Rev. D 86 (2012), 105043, doi:10.1103/PhysRevD.86.105043, arXiv:1208.6449.
+\bibitem{Ree22} M.~Reehorst, \emph{Rigorous bounds on irrelevant operators in the 3d Ising model CFT}, J. High Energy Phys. 09 (2022) 177, doi:10.1007/JHEP09(2022)177, arXiv:2111.12093.
+\bibitem{Ree26} M.~Reehorst, \emph{Region bounds, error margins and certified positivity in the numerical conformal bootstrap; Or the first mathematically rigorous bounds on the 3d Ising CFT critical exponents}, preprint, 14 October 2026, arXiv:2610.20701v1.
+\bibitem{Shm3d} Y.~Shmalo, \emph{Exact crossing certificates for a light scalar in three dimensions}, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.25496546}{doi:10.5281/zenodo.25496546}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, methodology and worked examples, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24150837}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\newpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small
+\begin{longtable}{>{\raggedright}p{0.175\textwidth}>{\raggedright}p{0.445\textwidth}p{0.145\textwidth}p{0.115\textwidth}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined at}\\ \hline\addlinespace[3pt]
+\endfirsthead
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined at}\\ \hline\addlinespace[3pt]
+\endhead
+\(\delta\) & the dimension of the external scalar & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}}\\[2pt]
+\(z\), \(\zb\) & the two cross-ratio variables, independent complex numbers near one half in the proofs & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:z]{p.~\pageref*{nt:z}}}\\[2pt]
+conformal block & the contribution of one exchanged operator and its descendants to the four-point function & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:block]{p.~\pageref*{nt:block}}}\\[2pt]
+\(g_{\Delta,\ell}\) & the conformal block of an operator of dimension \(\Delta\) and spin \(\ell\) & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}}\\[2pt]
+\(\Delta\), \(\ell\) & the dimension and the spin of an exchanged operator & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:Dl]{p.~\pageref*{nt:Dl}}}\\[2pt]
+\(G\) & the normalized four-point function & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}}\\[2pt]
+admissible & said of a four-point function that satisfies the four conditions (H1) to (H4) & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:adm]{p.~\pageref*{nt:adm}}}\\[2pt]
+\(S\) & the set of pairs of dimension and spin of the exchanged operators, without the identity & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}\\[2pt]
+\(c_{\Delta,\ell}\) & the positive coefficient of a block in the expansion of \(G\) & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}}\\[2pt]
+\(x\) & the dimension of the light scalar & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:x]{p.~\pageref*{nt:x}}}\\[2pt]
+light scalar & the only exchanged scalar of dimension below three & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:light]{p.~\pageref*{nt:light}}}\\[2pt]
+\(G(1/2)\) & the value of \(G\) at the symmetric point, where both cross-ratio variables equal one half & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:Ghalf]{p.~\pageref*{nt:Ghalf}}}\\[2pt]
+\(\operatorname{gap}(p)\) & the amount by which the additional bound lies below the value of the generalized free field & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:gap]{p.~\pageref*{nt:gap}}}\\[2pt]
+\(k\) & in the definition of the gap and in \cref{sec:app}, the constant \((3+\sqrt3)/9\) of the one-bubble inequality & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:k]{p.~\pageref*{nt:k}}}\\[2pt]
+\(M(s)\) & the mean of the chordal distance to the power \(-2s\) on the unit three-sphere, given by Gamma functions & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\[2pt]
+\(s\) & in \(M(s)\), a real exponent below \(3/2\) & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:sM]{p.~\pageref*{nt:sM}}}\\[2pt]
+\(\Gamma\) & the Gamma function & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:Gam]{p.~\pageref*{nt:Gam}}}\\[2pt]
+additional bound & the upper bound on \(G(1/2)\) assumed in part (b) of the theorem & \mbox{\hyperref[sec:problem]{\S\ref*{sec:problem}}} & \mbox{\hyperref[nt:addb]{p.~\pageref*{nt:addb}}}\\[2pt]
+\(x_c\) & the step function of \(\delta\) that marks the lower end of the interval excluded by crossing alone & \mbox{\hyperref[sec:result]{\S\ref*{sec:result}}} & \mbox{\hyperref[nt:xc]{p.~\pageref*{nt:xc}}}\\[2pt]
+relevant & said of a scalar operator, other than the identity, of dimension below three & \mbox{\hyperref[sec:compare]{\S\ref*{sec:compare}}} & \mbox{\hyperref[nt:rel]{p.~\pageref*{nt:rel}}}\\[2pt]
+\(\mathbf Z_2\) & the group with two elements, a global symmetry in the cited theorem & \mbox{\hyperref[sec:compare]{\S\ref*{sec:compare}}} & \mbox{\hyperref[nt:Z2]{p.~\pageref*{nt:Z2}}}\\[2pt]
+\(s\), \(\varphi\) & in the block expansion and after it, the modulus and the argument of the variable \(z\) & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:sphi]{p.~\pageref*{nt:sphi}}}\\[2pt]
+\(P_j\), \(j\) & the Legendre polynomial of degree \(j\), and its degree, the spin of a term of the block & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:Pj]{p.~\pageref*{nt:Pj}}}\\[2pt]
+\(\mathcal D\) & the quadratic Casimir operator, a differential operator in \(z\) and \(\zb\) & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:Cas]{p.~\pageref*{nt:Cas}}}\\[2pt]
+\(\partial\), \(\bar\partial\) & the partial derivatives in the two cross-ratio variables & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:dz]{p.~\pageref*{nt:dz}}}\\[2pt]
+\(A_{n,j}\) & the coefficient of the term of spin \(j\) at level \(n\) of a block & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\[2pt]
+\(n\) & the level of a term of a block, the amount by which its degree exceeds \(\Delta\) & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:lev]{p.~\pageref*{nt:lev}}}\\[2pt]
+\(C(n,j)\) & the factor that multiplies the unknown coefficient in the recursion & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:Cnj]{p.~\pageref*{nt:Cnj}}}\\[2pt]
+\(f\) & in the proof of \cref{lem:rec}, one term of a block without its coefficient & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:ftm]{p.~\pageref*{nt:ftm}}}\\[2pt]
+\(\xi\) & in the proof of \cref{lem:rec}, the cosine of the argument of \(z\) & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:xivar]{p.~\pageref*{nt:xivar}}}\\[2pt]
+\(K\) & in \cref{lem:conv}, a constant depending on the dimension and the spin of the block & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\[2pt]
+\(T\) & in the proof of \cref{lem:conv}, the total weight with which one coefficient enters the next level & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:Tw]{p.~\pageref*{nt:Tw}}}\\[2pt]
+\(c'\) & in the proof of \cref{lem:conv}, a constant depending on the dimension and the spin of the block & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:cp]{p.~\pageref*{nt:cp}}}\\[2pt]
+\(u\) & in the proof of \cref{lem:diff}, an integer frequency between \(-j\) and \(j\) & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:ufreq]{p.~\pageref*{nt:ufreq}}}\\[2pt]
+\(r_0\) & in the proof of \cref{lem:diff}, a radius between one half and one & \mbox{\hyperref[sec:blocks]{\S\ref*{sec:blocks}}} & \mbox{\hyperref[nt:r0]{p.~\pageref*{nt:r0}}}\\[2pt]
+\(t\) & the sum of the two cross-ratio variables minus one, odd under crossing & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:t]{p.~\pageref*{nt:t}}}\\[2pt]
+\(b\) & in \cref{sec:avg}, the squared difference of the two cross-ratio variables & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}}\\[2pt]
+\(F\) & the four-point function times the crossing factor, an even function of \(t\) & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\[2pt]
+\([t^mb^k]\), \(m\), \(k\) & the coefficient of a monomial in the Taylor expansion at the symmetric point, and its two exponents & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:coef]{p.~\pageref*{nt:coef}}}\\[2pt]
+\(E\) & the degree in \(s\) of a term of a block; in \cref{sec:blocks} the degree of a term one level lower & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:EJ]{p.~\pageref*{nt:EJ}}}\\[2pt]
+\(J\) & the number \(j(j+1)\) for a term of spin \(j\) & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\[2pt]
+\(\binom ai\) & the binomial coefficient with real upper entry & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:binom]{p.~\pageref*{nt:binom}}}\\[2pt]
+\(h_q\) & the polynomials in \(E\) and \(J\) that expand one term of a block in the transverse variable & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:hq]{p.~\pageref*{nt:hq}}}\\[2pt]
+\(B\) & a formal variable, later set equal to \(b/(1+t)^2\) & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:B]{p.~\pageref*{nt:B}}}\\[2pt]
+\(p_{m,k}\) & the polynomial that gives one Taylor coefficient of one term of a block & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:pmk]{p.~\pageref*{nt:pmk}}}\\[2pt]
+\(\eta\) & in the proof of \cref{lem:poly}, the argument of the Legendre polynomial minus one & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\[2pt]
+\(N\) & the largest value of \(m+2k\) used in a functional & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\[2pt]
+order & the name of the number \(N\) & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:order]{p.~\pageref*{nt:order}}}\\[2pt]
+\(y_{m,k}\) & the coefficients of a functional & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}}\\[2pt]
+\(P(\delta;E,J)\) & the polynomial that represents a functional, a combination of the polynomials \(p_{m,k}\) & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}\\[2pt]
+\(\langle P\rangle_{\Delta,\ell}\) & the weighted mean of that polynomial over the terms of a block & \mbox{\hyperref[sec:avg]{\S\ref*{sec:avg}}} & \mbox{\hyperref[nt:mean]{p.~\pageref*{nt:mean}}}\\[2pt]
+\(\kappa\) & the bound allowed for a functional on the exchanged operators, zero in parts (a) and (c) & \mbox{\hyperref[sec:tail]{\S\ref*{sec:tail}}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\[2pt]
+\(X_0\) & the degree from which the polynomial of a functional has a fixed sign & \mbox{\hyperref[sec:tail]{\S\ref*{sec:tail}}} & \mbox{\hyperref[nt:X0]{p.~\pageref*{nt:X0}}}\\[2pt]
+\([a,b]\), cell & an interval of values of \(\delta\) on which one functional is used, and its two ends & \mbox{\hyperref[sec:tail]{\S\ref*{sec:tail}}} & \mbox{\hyperref[nt:cell]{p.~\pageref*{nt:cell}}}\\[2pt]
+tail argument & the step that settles all operators of large dimension or spin & \mbox{\hyperref[sec:tail]{\S\ref*{sec:tail}}} & \mbox{\hyperref[nt:tail]{p.~\pageref*{nt:tail}}}\\[2pt]
+\(n_1\) & the last level kept in a truncated sum & \mbox{\hyperref[sec:tail]{\S\ref*{sec:tail}}} & \mbox{\hyperref[nt:n1]{p.~\pageref*{nt:n1}}}\\[2pt]
+\([x_1,x_2]\) & the interval of dimensions of the light scalar that a functional covers & \mbox{\hyperref[sec:tail]{\S\ref*{sec:tail}}} & \mbox{\hyperref[nt:xint]{p.~\pageref*{nt:xint}}}\\[2pt]
+finite range & the bounded set of dimensions and spins left after the tail argument & \mbox{\hyperref[sec:tail]{\S\ref*{sec:tail}}} & \mbox{\hyperref[nt:finr]{p.~\pageref*{nt:finr}}}\\[2pt]
+(A), (B), (C) & the three kinds of functional: crossing alone below \(1.23\), with \(\kappa>0\) for the additional bound, and crossing alone above \(1.23\) & \mbox{\hyperref[sec:form]{\S\ref*{sec:form}}} & \mbox{\hyperref[nt:ABC]{p.~\pageref*{nt:ABC}}}\\[2pt]
+ball & an interval given by a midpoint and a radius, the basic object of the verification & \mbox{\hyperref[sec:ball]{\S\ref*{sec:ball}}} & \mbox{\hyperref[nt:ball]{p.~\pageref*{nt:ball}}}\\[2pt]
+\(v\) & in \cref{sec:cert}, the deviation of \(\delta\) from the midpoint of its cell & \mbox{\hyperref[sec:ball]{\S\ref*{sec:ball}}} & \mbox{\hyperref[nt:dev]{p.~\pageref*{nt:dev}}}\\[2pt]
+\(\omega\), \(\tau\) & the variables that map the region of large degree to the unit square & \mbox{\hyperref[sec:ball]{\S\ref*{sec:ball}}} & \mbox{\hyperref[nt:unit]{p.~\pageref*{nt:unit}}}\\[2pt]
+box & an interval of values of \(\Delta\) on which the finite range is verified & \mbox{\hyperref[sec:ball]{\S\ref*{sec:ball}}} & \mbox{\hyperref[nt:box]{p.~\pageref*{nt:box}}}\\[2pt]
+\(\Delta_0\) & the centre of a box & \mbox{\hyperref[sec:ball]{\S\ref*{sec:ball}}} & \mbox{\hyperref[nt:D0]{p.~\pageref*{nt:D0}}}\\[2pt]
+\(\mu_{e,q}\) & the truncated moments of the weights of a block, with exponents \(e\) and \(q\) & \mbox{\hyperref[sec:ball]{\S\ref*{sec:ball}}} & \mbox{\hyperref[nt:mom]{p.~\pageref*{nt:mom}}}\\[2pt]
+\(G_-\) & the lower bound for \(G(1/2)\) proved by a functional of type (B) on a cell & \mbox{\hyperref[sec:ball]{\S\ref*{sec:ball}}} & \mbox{\hyperref[nt:Gm]{p.~\pageref*{nt:Gm}}}\\[2pt]
+proved bound & the upper bound for a truncated mean that the program returns & \mbox{\hyperref[sec:cells]{\S\ref*{sec:cells}}} & \mbox{\hyperref[nt:margin]{p.~\pageref*{nt:margin}}}\\[2pt]
+\(U\) & the fourth cumulant of the spins at four points & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:U4]{p.~\pageref*{nt:U4}}}\\[2pt]
+\(\mathcal G(u,v)\) & the two-point function of the finite or infinite Ising graph & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:Gcal]{p.~\pageref*{nt:Gcal}}}\\[2pt]
+\(u\), \(v\) & in \cref{sec:app} before the correlation inequality, two sites of the graph or two points of space & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:uvs]{p.~\pageref*{nt:uvs}}}\\[2pt]
+\(b_u\) & a non-negative weight at the site \(u\) & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:bu]{p.~\pageref*{nt:bu}}}\\[2pt]
+\(a_i\) & the four sites, or points, at which the correlation functions are taken & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:ai]{p.~\pageref*{nt:ai}}}\\[2pt]
+fourth cumulant & the four-point function minus the three products of two-point functions & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:cum]{p.~\pageref*{nt:cum}}}\\[2pt]
+\(g_i\) & the two-point function with one argument fixed at the point \(a_i\) & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:gi]{p.~\pageref*{nt:gi}}}\\[2pt]
+\(H_{ij}\) & a symmetrized product of two of the functions \(g_i\) & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:Hij]{p.~\pageref*{nt:Hij}}}\\[2pt]
+\(ij|kl\) & a partition of the four labels into two pairs & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\[2pt]
+\(R\) & the scale at which the lattice functions are normalized & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:Rs]{p.~\pageref*{nt:Rs}}}\\[2pt]
+\(p\) & in \cref{sec:app}, twice the dimension of the external scalar & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}}\\[2pt]
+\(\beta\) & a continuous weight on the observation points & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:betaw]{p.~\pageref*{nt:betaw}}}\\[2pt]
+\(\varepsilon\) & a small positive loss in the exponent of the two-point function & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:eps]{p.~\pageref*{nt:eps}}}\\[2pt]
+\(\rho\) & a small radius that separates the diagonal part of a double sum & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\[2pt]
+\(\mathbf S^3\) & the unit sphere in four-dimensional Euclidean space & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:Sph]{p.~\pageref*{nt:Sph}}}\\[2pt]
+\(\sigma\) & the uniform probability measure on that sphere & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:sm]{p.~\pageref*{nt:sm}}}\\[2pt]
+\(w\) & the conformal factor of stereographic projection & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}}\\[2pt]
+\(\chi\) & a cutoff function that increases to one & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\[2pt]
+\(f_{ij}\) & the product of the functions \(g_i\) and \(g_j\) & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:fij]{p.~\pageref*{nt:fij}}}\\[2pt]
+\(I\) & the integral over the sphere of the product of the four functions \(g_i\) & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}}\\[2pt]
+\(X\), \(Y\) & two random points of the sphere with density proportional to a power of their distance & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:XY]{p.~\pageref*{nt:XY}}}\\[2pt]
+\(\mathbf E\) & the expectation over the pair of random points & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:Ex]{p.~\pageref*{nt:Ex}}}\\[2pt]
+\(u\), \(v\) & in the correlation inequality and after it, two vectors with non-positive inner product & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:uv]{p.~\pageref*{nt:uv}}}\\[2pt]
+\(\theta\) & a non-negative parameter of the mixtures of exponentials & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\[2pt]
+\(h\) & the conditional mean of an exponential of the second point given the first, as a function of one real variable & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}}\\[2pt]
+\(L\) & the spherical average of an exponential as a power series in the squared length & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\[2pt]
+\(X_1\) & one coordinate of a uniform point of the sphere & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:X1]{p.~\pageref*{nt:X1}}}\\[2pt]
+\(v'\) & a vector orthogonal to \(u\) of the same length as \(v\) & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:vp]{p.~\pageref*{nt:vp}}}\\[2pt]
+\(\mathsf T\) & the absolute value of the coordinate of the random point along \(v'\) & \mbox{\hyperref[sec:app]{\S\ref*{sec:app}}} & \mbox{\hyperref[nt:Tabs]{p.~\pageref*{nt:Tabs}}}\\[2pt]
+\end{longtable}
+\endgroup
+\end{document}

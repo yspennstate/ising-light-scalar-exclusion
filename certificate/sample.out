@@ -1,0 +1,35 @@
+functionals 16 boxes 1612
+tails done 2 s []
+100 boxes 4 s, moments 9 s cpu, bad 0
+200 boxes 6 s, moments 16 s cpu, bad 1
+300 boxes 8 s, moments 22 s cpu, bad 1
+400 boxes 11 s, moments 30 s cpu, bad 1
+500 boxes 13 s, moments 38 s cpu, bad 1
+600 boxes 15 s, moments 44 s cpu, bad 1
+700 boxes 17 s, moments 51 s cpu, bad 1
+800 boxes 19 s, moments 59 s cpu, bad 1
+900 boxes 21 s, moments 66 s cpu, bad 1
+1000 boxes 24 s, moments 74 s cpu, bad 1
+1100 boxes 26 s, moments 81 s cpu, bad 1
+1200 boxes 28 s, moments 88 s cpu, bad 1
+1300 boxes 30 s, moments 95 s cpu, bad 1
+1400 boxes 32 s, moments 102 s cpu, bad 1
+1500 boxes 34 s, moments 108 s cpu, bad 1
+1600 boxes 36 s, moments 114 s cpu, bad 1
+PASS A  1/2 801/1600 ['5131/5000', '123/100'] worst -4.009e-05 at (0, '5131/5000', '17/16') (first program -1.231e-05), sampled -4.131e-05 at (0, '5131/5000', '17/16') ident -7.6102e-05 (-7.6127e-05) G None None tail ('ok', -2.6778412288121306e-13, 285, None) covered True bad 0 []
+PASS B  1/2 801/1600 ['1', '5131/5000'] worst -4.431e-03 at (0, '1', '5131/5000') (first program -1.611e-03), sampled -4.433e-03 at (0, '1', '5131/5000') ident -6.0706e-01 (-6.0706e-01) G 2.3623040339039236 2.3623040329771126 tail ('ok', -2.647398330168612e-15, 173, None) covered True bad 0 []
+PASS C  1/2 801/1600 ['123/100', '33/25'] worst -4.155e-04 at (2, '3', '13/4') (first program -3.220e-04), sampled -4.779e-04 at (0, '123/100', '5/4') ident -7.3925e-04 (-7.3925e-04) G None None tail ('ok', -6.669326851668784e-16, 223, None) covered True bad 0 []
+PASS C  1/2 801/1600 ['33/25', '3'] worst -1.137e-03 at (0, '33/25', '11/8') (first program -4.779e-04), sampled -1.331e-03 at (0, '33/25', '11/8') ident -1.5804e-03 (-1.5804e-03) G None None tail ('ok', -1.3553478440350938e-15, 181, None) covered True bad 0 []
+PASS A  4037/8000 4041/8000 ['5177/5000', '123/100'] worst -1.831e-06 at (2, '3', '13/4') (first program -7.019e-06), sampled -1.324e-05 at (0, '5177/5000', '17/16') ident -2.5825e-05 (-2.5830e-05) G None None tail ('ok', -1.4830750952176405e-17, 361, None) covered True bad 0 []
+PASS B  4037/8000 4041/8000 ['4037/4000', '5177/5000'] worst -3.971e-04 at (0, '4037/4000', '5177/5000') (first program -2.481e-04), sampled -3.973e-04 at (0, '4037/4000', '5177/5000') ident -6.8568e-02 (-6.8568e-02) G 2.3614524087293978 2.361452568151154 tail ('ok', -9.989867630722033e-18, 169, None) covered True bad 0 []
+PASS C  4037/8000 4041/8000 ['123/100', '33/25'] worst -2.077e-05 at (0, '123/100', '5/4') (first program -9.352e-06), sampled -2.413e-05 at (0, '123/100', '5/4') ident -4.0835e-05 (-4.0835e-05) G None None tail ('ok', -4.431212693886937e-20, 579, None) covered True bad 0 []
+PASS C  4037/8000 4041/8000 ['33/25', '3'] worst -1.083e-04 at (2, '3', '13/4') (first program -1.249e-05), sampled -1.828e-04 at (0, '33/25', '11/8') ident -2.3223e-04 (-2.3223e-04) G None None tail ('ok', -1.5673446653612306e-17, 131, None) covered True bad 0 []
+PASS A  4157/8000 4161/8000 ['2671/2500', '123/100'] worst -2.009e-07 at (0, '3', '13/4') (first program -2.530e-08), sampled -5.302e-07 at (0, '2671/2500', '9/8') ident -1.0220e-06 (-1.0224e-06) G None None tail ('ok', -8.347135327085634e-20, 597, None) covered True bad 0 []
+PASS B  4157/8000 4161/8000 ['4157/4000', '2671/2500'] worst -6.887e-04 at (0, '17/16', '2671/2500') (first program -4.490e-05), sampled -6.888e-04 at (0, '17/16', '2671/2500') ident -2.2825e-01 (-2.2825e-01) G 2.354821215096899 2.3548213837072325 tail ('ok', -3.6644826450845795e-17, 163, None) covered True bad 0 []
+FAIL A  4197/8000 21/40 ['541/500', '123/100'] worst -1.709e-07 at (0, '541/500', '9/8') (first program -2.249e-10), sampled -2.202e-07 at (0, '541/500', '9/8') ident -4.2115e-07 (-4.2142e-07) G None None tail ('ok', -4.841484590897622e-18, 597, None) covered True bad 1 [(2, 'UNDECIDED', 4.5898367739444006e-11, 5.22804069519043)]
+PASS B  4197/8000 21/40 ['4197/4000', '541/500'] worst -9.175e-05 at (2, '15/4', '4') (first program -5.185e-05), sampled -3.054e-04 at (0, '17/16', '541/500') ident -2.4609e-01 (-2.4609e-01) G 2.3503807446218103 2.350380837712494 tail ('ok', -3.984359553553741e-17, 191, None) covered True bad 0 []
+PASS A  1057/2000 423/800 ['2743/2500', '123/100'] worst -9.532e-08 at (2, '3', '13/4') (first program -1.275e-08), sampled -1.335e-07 at (0, '2743/2500', '9/8') ident -2.4881e-07 (-2.4896e-07) G None None tail ('ok', -1.543979669442443e-18, 703, None) covered True bad 0 []
+PASS B  1057/2000 423/800 ['1057/1000', '2743/2500'] worst -9.818e-08 at (0, '1057/1000', '17/16') (first program -2.624e-09), sampled -9.848e-08 at (0, '1057/1000', '17/16') ident -1.5590e-04 (-1.5590e-04) G 2.34001355058325 2.340014876626437 tail ('ok', -6.754820639659279e-19, 579, None) covered True bad 0 []
+PASS A  847/1600 1059/2000 ['439/400', '123/100'] worst -1.814e-07 at (0, '3', '13/4') (first program -9.422e-10), sampled -2.273e-07 at (0, '439/400', '9/8') ident -4.6195e-07 (-4.6199e-07) G None None tail ('ok', -4.3850739484567144e-21, 469, None) covered True bad 0 []
+PASS B  847/1600 1059/2000 ['847/800', '439/400'] worst -9.815e-07 at (0, '3', '13/4') (first program -6.173e-07), sampled -7.213e-06 at (0, '17/16', '439/400') ident -1.0263e-01 (-1.0263e-01) G 2.3405672963102253 2.3405673090876524 tail ('ok', -8.907102698946287e-23, 693, None) covered True bad 0 []
+passed 15 of 16 36 s

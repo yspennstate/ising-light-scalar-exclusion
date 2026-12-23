@@ -1,0 +1,21 @@
+T1 p_mk against the function: worst relative residue 5.9e-26 (truncation of order 13 at t = 1e-3)
+T2 Casimir equation exact, D=4 l=0, 8 levels: (True, 54)
+T2 Casimir equation exact, D=6 l=0, 8 levels: (True, 54)
+T2 Casimir equation exact, D=4 l=2, 8 levels: (True, 72)
+T2 Casimir equation exact, D=8 l=2, 8 levels: (True, 72)
+T2 Casimir equation exact, D=6 l=4, 8 levels: (True, 90)
+T2 Casimir equation exact, D=10 l=6, 8 levels: (True, 108)
+T4 Taylor models against direct values: 2880 comparisons, 0 outside
+functionals 182
+T3 free field D' = 0.5003: 703 operators, certified negative coefficients 0, sign undetermined 0, largest left-over at odd levels (relative) 8.8e-283
+   A 1/2 801/1600 5131/5000   G-1-(1+4^-d) = -1.1e-22, sum rule 1.59e-11, identity -7.614e-05, light scalar 2.534e-04, sizes 4.31e-04
+   B 1/2 801/1600 1           G-1-(1+4^-d) = -1.1e-22, sum rule 1.79e-10, identity -6.074e-01, light scalar 5.780e-01, sizes 6.20e-01
+   C 1/2 801/1600 123/100     G-1-(1+4^-d) = -1.1e-22, sum rule 2.68e-11, identity -8.972e-04, light scalar 2.095e-03, sizes 3.29e-03
+   C 1/2 801/1600 33/25       G-1-(1+4^-d) = -1.1e-22, sum rule 2.79e-11, identity -1.736e-03, light scalar 3.938e-03, sizes 6.14e-03
+T3 free field D' = 0.5201: 703 operators, certified negative coefficients 0, sign undetermined 0, largest left-over at odd levels (relative) 1.4e-284
+   A 4157/8000 4161/8000 2671/2500 G-1-(1+4^-d) = -1.3e-22, sum rule 8.00e-11, identity -1.630e-06, light scalar 1.043e-05, sizes 1.92e-05
+   B 4157/8000 4161/8000 4157/4000 G-1-(1+4^-d) = -1.3e-22, sum rule 2.06e-09, identity -2.285e-01, light scalar 2.156e-01, sizes 2.32e-01
+T3 free field D' = 0.52945: 703 operators, certified negative coefficients 0, sign undetermined 0, largest left-over at odd levels (relative) 9.3e-285
+   A 847/1600 1059/2000 439/400 G-1-(1+4^-d) = -1.4e-22, sum rule 1.41e-09, identity -6.114e-07, light scalar 1.988e-05, sizes 3.91e-05
+   B 847/1600 1059/2000 847/800 G-1-(1+4^-d) = -1.4e-22, sum rule 2.49e-08, identity -1.026e-01, light scalar 9.545e-02, sizes 1.03e-01
+117 s

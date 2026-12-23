@@ -1,0 +1,686 @@
+{
+  "labels": {
+    "nt:A": [
+      "2",
+      "5",
+      "section*.26"
+    ],
+    "nt:ABC": [
+      "5.1",
+      "10",
+      "section*.59"
+    ],
+    "nt:B": [
+      "3",
+      "7",
+      "section*.44"
+    ],
+    "nt:Cas": [
+      "2",
+      "5",
+      "section*.24"
+    ],
+    "nt:Cnj": [
+      "2.1",
+      "5",
+      "section*.28"
+    ],
+    "nt:D0": [
+      "3",
+      "11",
+      "section*.64"
+    ],
+    "nt:Dl": [
+      "1.1",
+      "1",
+      "section*.5"
+    ],
+    "nt:EJ": [
+      "3",
+      "7",
+      "section*.40"
+    ],
+    "nt:Ex": [
+      "A",
+      "19",
+      "section*.94"
+    ],
+    "nt:F": [
+      "3",
+      "7",
+      "section*.38"
+    ],
+    "nt:G": [
+      "1.1",
+      "1",
+      "section*.6"
+    ],
+    "nt:Gam": [
+      "1.1",
+      "2",
+      "section*.14"
+    ],
+    "nt:Gcal": [
+      "A",
+      "18",
+      "section*.73"
+    ],
+    "nt:Ghalf": [
+      "1.1",
+      "2",
+      "section*.12"
+    ],
+    "nt:Gm": [
+      "4",
+      "11",
+      "section*.66"
+    ],
+    "nt:Hij": [
+      "A",
+      "18",
+      "section*.80"
+    ],
+    "nt:I": [
+      "A",
+      "19",
+      "section*.92"
+    ],
+    "nt:J": [
+      "3",
+      "7",
+      "section*.41"
+    ],
+    "nt:K": [
+      "2.2",
+      "6",
+      "section*.31"
+    ],
+    "nt:L": [
+      "A",
+      "19",
+      "section*.98"
+    ],
+    "nt:M": [
+      "1.1",
+      "2",
+      "section*.16"
+    ],
+    "nt:N": [
+      "3",
+      "7",
+      "section*.47"
+    ],
+    "nt:P": [
+      "3",
+      "7",
+      "section*.50"
+    ],
+    "nt:Pj": [
+      "2",
+      "5",
+      "section*.23"
+    ],
+    "nt:Rs": [
+      "A",
+      "18",
+      "section*.82"
+    ],
+    "nt:S": [
+      "1.1",
+      "2",
+      "section*.8"
+    ],
+    "nt:Sph": [
+      "A",
+      "19",
+      "section*.87"
+    ],
+    "nt:Tabs": [
+      "A",
+      "19",
+      "section*.101"
+    ],
+    "nt:Tw": [
+      "2",
+      "6",
+      "section*.32"
+    ],
+    "nt:U4": [
+      "A",
+      "18",
+      "section*.75"
+    ],
+    "nt:X0": [
+      "4",
+      "8",
+      "section*.53"
+    ],
+    "nt:X1": [
+      "A",
+      "19",
+      "section*.99"
+    ],
+    "nt:XY": [
+      "A",
+      "19",
+      "section*.93"
+    ],
+    "nt:Z2": [
+      "1.3",
+      "4",
+      "section*.21"
+    ],
+    "nt:addb": [
+      "1.1",
+      "2",
+      "section*.18"
+    ],
+    "nt:adm": [
+      "1.1",
+      "1",
+      "section*.7"
+    ],
+    "nt:ai": [
+      "A",
+      "18",
+      "section*.78"
+    ],
+    "nt:b": [
+      "3",
+      "6",
+      "section*.37"
+    ],
+    "nt:ball": [
+      "5.2",
+      "10",
+      "section*.60"
+    ],
+    "nt:betaw": [
+      "A",
+      "18",
+      "section*.84"
+    ],
+    "nt:binom": [
+      "3",
+      "7",
+      "section*.42"
+    ],
+    "nt:block": [
+      "1.1",
+      "1",
+      "section*.3"
+    ],
+    "nt:box": [
+      "3",
+      "11",
+      "section*.63"
+    ],
+    "nt:bu": [
+      "A",
+      "18",
+      "section*.77"
+    ],
+    "nt:c": [
+      "1.1",
+      "2",
+      "section*.9"
+    ],
+    "nt:cell": [
+      "4",
+      "8",
+      "section*.54"
+    ],
+    "nt:chi": [
+      "A",
+      "19",
+      "section*.90"
+    ],
+    "nt:coef": [
+      "3",
+      "7",
+      "section*.39"
+    ],
+    "nt:cp": [
+      "2",
+      "6",
+      "section*.33"
+    ],
+    "nt:cum": [
+      "A",
+      "18",
+      "section*.76"
+    ],
+    "nt:delta": [
+      "1.1",
+      "1",
+      "section*.1"
+    ],
+    "nt:dev": [
+      "5.2",
+      "10",
+      "section*.61"
+    ],
+    "nt:dz": [
+      "2",
+      "5",
+      "section*.25"
+    ],
+    "nt:eps": [
+      "A",
+      "18",
+      "section*.85"
+    ],
+    "nt:eta": [
+      "3",
+      "7",
+      "section*.46"
+    ],
+    "nt:fij": [
+      "A",
+      "19",
+      "section*.91"
+    ],
+    "nt:finr": [
+      "4.2",
+      "9",
+      "section*.58"
+    ],
+    "nt:ftm": [
+      "2",
+      "5",
+      "section*.29"
+    ],
+    "nt:g": [
+      "1.1",
+      "1",
+      "section*.4"
+    ],
+    "nt:gap": [
+      "1.1",
+      "2",
+      "section*.17"
+    ],
+    "nt:gi": [
+      "A",
+      "18",
+      "section*.79"
+    ],
+    "nt:h": [
+      "A",
+      "19",
+      "section*.97"
+    ],
+    "nt:hq": [
+      "3",
+      "7",
+      "section*.43"
+    ],
+    "nt:k": [
+      "1.1",
+      "2",
+      "section*.13"
+    ],
+    "nt:kappa": [
+      "4",
+      "8",
+      "section*.52"
+    ],
+    "nt:lev": [
+      "2",
+      "5",
+      "section*.27"
+    ],
+    "nt:light": [
+      "1.1",
+      "2",
+      "section*.11"
+    ],
+    "nt:margin": [
+      "5.3",
+      "11",
+      "section*.67"
+    ],
+    "nt:mean": [
+      "3.2",
+      "8",
+      "section*.51"
+    ],
+    "nt:mom": [
+      "3",
+      "11",
+      "section*.65"
+    ],
+    "nt:n1": [
+      "4.1",
+      "8",
+      "section*.56"
+    ],
+    "nt:order": [
+      "3",
+      "7",
+      "section*.48"
+    ],
+    "nt:p": [
+      "A",
+      "18",
+      "section*.83"
+    ],
+    "nt:pair": [
+      "A",
+      "18",
+      "section*.81"
+    ],
+    "nt:pmk": [
+      "3.1",
+      "7",
+      "section*.45"
+    ],
+    "nt:r0": [
+      "2",
+      "6",
+      "section*.35"
+    ],
+    "nt:rel": [
+      "1.3",
+      "4",
+      "section*.20"
+    ],
+    "nt:rho": [
+      "A",
+      "19",
+      "section*.86"
+    ],
+    "nt:sM": [
+      "1.1",
+      "2",
+      "section*.15"
+    ],
+    "nt:sm": [
+      "A",
+      "19",
+      "section*.88"
+    ],
+    "nt:sphi": [
+      "2",
+      "5",
+      "section*.22"
+    ],
+    "nt:t": [
+      "3",
+      "6",
+      "section*.36"
+    ],
+    "nt:tail": [
+      "4",
+      "8",
+      "section*.55"
+    ],
+    "nt:theta": [
+      "A",
+      "19",
+      "section*.96"
+    ],
+    "nt:ufreq": [
+      "2",
+      "6",
+      "section*.34"
+    ],
+    "nt:unit": [
+      "2",
+      "11",
+      "section*.62"
+    ],
+    "nt:uv": [
+      "A",
+      "19",
+      "section*.95"
+    ],
+    "nt:uvs": [
+      "A",
+      "18",
+      "section*.74"
+    ],
+    "nt:vp": [
+      "A",
+      "19",
+      "section*.100"
+    ],
+    "nt:w": [
+      "A",
+      "19",
+      "section*.89"
+    ],
+    "nt:x": [
+      "1.1",
+      "2",
+      "section*.10"
+    ],
+    "nt:xc": [
+      "1.2",
+      "2",
+      "section*.19"
+    ],
+    "nt:xint": [
+      "4.2",
+      "9",
+      "section*.57"
+    ],
+    "nt:xivar": [
+      "2",
+      "5",
+      "section*.30"
+    ],
+    "nt:y": [
+      "3",
+      "7",
+      "section*.49"
+    ],
+    "nt:z": [
+      "1.1",
+      "1",
+      "section*.2"
+    ],
+    "sec:app": [
+      "A",
+      "18",
+      "appendix.A"
+    ],
+    "sec:avg": [
+      "3",
+      "6",
+      "section.3"
+    ],
+    "sec:ball": [
+      "5.2",
+      "10",
+      "subsection.5.2"
+    ],
+    "sec:blocks": [
+      "2",
+      "5",
+      "section.2"
+    ],
+    "sec:cells": [
+      "5.3",
+      "11",
+      "subsection.5.3"
+    ],
+    "sec:compare": [
+      "1.3",
+      "3",
+      "subsection.1.3"
+    ],
+    "sec:form": [
+      "5.1",
+      "9",
+      "subsection.5.1"
+    ],
+    "sec:problem": [
+      "1.1",
+      "1",
+      "subsection.1.1"
+    ],
+    "sec:result": [
+      "1.2",
+      "2",
+      "subsection.1.2"
+    ],
+    "sec:tail": [
+      "4",
+      "8",
+      "section.4"
+    ]
+  },
+  "pdf": "aa073ab1f251f9e8a04b91e3a2185df0b820055b0a73e52aa2e8c813e69b9bee",
+  "review": {
+    "items": {
+      "66:a_1@sec:app": {
+        "reason": "the four points, one for each value of the index i, are covered by the row for a_i",
+        "row": 72
+      },
+      "70:A_{1,\\ell-1}": {
+        "reason": "the block coefficient at level one and spin one lower, an instance of A with two indices",
+        "row": 26
+      },
+      "70:B^q": {
+        "reason": "power of the formal variable B with summation index q, read with the row for B",
+        "row": 44
+      },
+      "70:E^2": {
+        "reason": "square of the degree E, read with the row for E",
+        "row": 40
+      },
+      "70:H_{kl}": {
+        "reason": "the same symmetrized product with the indices k and l of the second pair",
+        "row": 75
+      },
+      "70:O": {
+        "reason": "the usual Landau symbol for a quantity bounded by a constant multiple, standard notation",
+        "row": 0
+      },
+      "70:P_j'": {
+        "reason": "derivative of the Legendre polynomial of degree j, read with the row for that polynomial",
+        "row": 23
+      },
+      "70:P_{j+1}": {
+        "reason": "Legendre polynomial of the next degree, an instance of the row for degree j",
+        "row": 23
+      },
+      "70:P_{j-1}": {
+        "reason": "Legendre polynomial of the previous degree, an instance of the row for degree j",
+        "row": 23
+      },
+      "70:\\theta^2": {
+        "reason": "square of the mixture parameter theta, read with its row",
+        "row": 91
+      },
+      "70:\\xi^2": {
+        "reason": "square of the cosine xi, read with its row",
+        "row": 30
+      },
+      "70:\\zb^2": {
+        "reason": "square of the second cross-ratio variable, read with the row for both variables",
+        "row": 2
+      },
+      "70:a_4": {
+        "reason": "the fourth of the four points covered by the row for a_i",
+        "row": 72
+      },
+      "70:a_j": {
+        "reason": "the point with index j instead of i, an instance of the row",
+        "row": 72
+      },
+      "70:d": {
+        "reason": "the differential sign in integrals over the sphere, standard notation",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "the exponent of the degree in the truncated moments, named in the row for the moments",
+        "row": 65
+      },
+      "70:e^r": {
+        "reason": "the function h in the case of equal points, evaluated at the real variable r",
+        "row": 92
+      },
+      "70:e^{-2p}": {
+        "reason": "exponential of minus twice the exponent p, read with the row for p in the appendix",
+        "row": 78
+      },
+      "70:e^{-i\\varphi}": {
+        "reason": "exponential of minus the argument of z, read with the row for the modulus and argument",
+        "row": 22
+      },
+      "70:e^{-p}": {
+        "reason": "exponential of minus the exponent p, read with the row for p in the appendix",
+        "row": 78
+      },
+      "70:e^{\\thetaX\\cdotY}": {
+        "reason": "exponential of the parameter theta times the inner product of the two random points",
+        "row": 91
+      },
+      "70:e^{\\thetaa_i\\cdotX}": {
+        "reason": "exponential of the parameter theta times the inner product of a point and X",
+        "row": 91
+      },
+      "70:e^{i\\varphi}": {
+        "reason": "exponential of the argument of z, read with the row for the modulus and argument",
+        "row": 22
+      },
+      "70:e^{iu\\varphi}": {
+        "reason": "exponential in the argument of z with a bound integer index u stated in the same sentence",
+        "row": 0
+      },
+      "70:e^{u\\cdotX+v\\cdotY}": {
+        "reason": "exponential of the inner products of the vectors u and v with the random points",
+        "row": 90
+      },
+      "70:e^{u\\cdotX}": {
+        "reason": "exponential of the inner product of the vector u with the random point X",
+        "row": 90
+      },
+      "70:e^{v\\cdotY}": {
+        "reason": "exponential of the inner product of the vector v with the random point Y",
+        "row": 90
+      },
+      "70:f_{kl}": {
+        "reason": "the same product of two functions with the indices k and l of the second pair",
+        "row": 86
+      },
+      "70:g_j": {
+        "reason": "the function g with index j instead of i, an instance of the row",
+        "row": 74
+      },
+      "70:n^2": {
+        "reason": "square of the level n, read with the row for the level",
+        "row": 27
+      },
+      "70:n^4": {
+        "reason": "fourth power of the level n, read with the row for the level",
+        "row": 27
+      },
+      "70:q": {
+        "reason": "bound summation index, or the exponent of J named in the row for the moments",
+        "row": 0
+      },
+      "70:r": {
+        "reason": "bound summation index or local real variable, introduced in the formula where it occurs",
+        "row": 0
+      },
+      "70:s^E": {
+        "reason": "power of the modulus s with exponent the degree E, both of which have rows",
+        "row": 22
+      },
+      "70:s^{\\Delta+n}": {
+        "reason": "power of the modulus s with the degree as exponent, read with the row for s",
+        "row": 22
+      },
+      "70:z^2": {
+        "reason": "square of the cross-ratio variable z, read with its row",
+        "row": 2
+      }
+    },
+    "source": "de185677e08288d73483e7df8e8ab3962bfe2bfb3c96fb45733c09cf3f7ff28f"
+  },
+  "source": "de185677e08288d73483e7df8e8ab3962bfe2bfb3c96fb45733c09cf3f7ff28f",
+  "version": "1.0"
+}
