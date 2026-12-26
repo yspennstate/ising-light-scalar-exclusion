@@ -17,7 +17,7 @@ DOI: [10.5281/zenodo.25572019](https://doi.org/10.5281/zenodo.25572019)
 
 ## Contents
 
-- `light_scalar_exclusion.pdf`, `light_scalar_exclusion.tex` and the figure files `fig_*.pdf`: the paper
+- [`light_scalar_exclusion.pdf`](light_scalar_exclusion.pdf), `light_scalar_exclusion.tex` and the figure files `fig_*.pdf`: the paper
 - `certificate/`: the 182 linear functionals with rational coefficients, the programs that check them in ball
   arithmetic, and their output
 
